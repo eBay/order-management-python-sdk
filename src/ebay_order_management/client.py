@@ -1,0 +1,92 @@
+# Copyright 2026 eBay Inc.
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+"""Main facade for the Order Management SDK."""
+
+from __future__ import annotations
+
+import os
+from typing import TypeVar
+
+import httpx
+from kiota_abstractions.authentication.base_bearer_token_authentication_provider import (
+    BaseBearerTokenAuthenticationProvider,
+)
+from kiota_http.httpx_request_adapter import HttpxRequestAdapter
+
+from .clients.graphql.dynamic_graphql_client import DynamicGraphQLClient
+from .clients.graphql.order_management_graphql_client import (
+    OrderManagementGraphQLClient,
+)
+from .clients.rest.fulfillment_client import FulfillmentClient
+from .clients.rest.logistics_client import LogisticsClient
+from .clients.rest.post_order_api_client import PostOrderApiClient
+from .configuration.kiota_auth_provider import KiotaAuthProvider
+from .configuration.order_management_configuration import (
+    OrderManagementConfiguration,
+)
+from .generated_kiota.fulfillment.fulfillment_api_client import FulfillmentApiClient
+from .generated_kiota.logistics.logistics_api_client import LogisticsApiClient
+from .generated_kiota.post_order_api.post_order_api_api_client import (
+    PostOrderApiApiClient,
+)
+
+T = TypeVar("T", FulfillmentApiClient, LogisticsApiClient, PostOrderApiApiClient)
+
+
+class OrderManagementClient:
+    def __init__(self, config: OrderManagementConfiguration | None = None) -> None:
+        if config is None:
+            config = OrderManagementConfiguration()
+        self.configuration = config
+
+        verify_tls = os.getenv("EBAY_QA_TLS_VERIFY", "true").lower() != "false"
+        self._rest_http_client: httpx.AsyncClient = httpx.AsyncClient(
+            timeout=httpx.Timeout(10.0, connect=10.0, read=30.0, write=30.0),
+            limits=httpx.Limits(max_connections=100, max_keepalive_connections=20),
+            verify=verify_tls,
+        )
+
+        auth = BaseBearerTokenAuthenticationProvider(KiotaAuthProvider(config))
+        self.fulfillment = FulfillmentClient(
+            self._create_kiota_client(FulfillmentApiClient, auth, config.get_fulfillment_base_url()), config
+        )
+        self.logistics = LogisticsClient(
+            self._create_kiota_client(LogisticsApiClient, auth, config.get_logistics_base_url()), config
+        )
+        self.post_order_api = PostOrderApiClient(
+            self._create_kiota_client(PostOrderApiApiClient, auth, config.get_post_order_api_base_url()), config
+        )
+        dynamic = DynamicGraphQLClient(config)
+        self.graphql: OrderManagementGraphQLClient = OrderManagementGraphQLClient(dynamic, config)
+
+    def _create_kiota_client(
+        self,
+        client_type: type[T],
+        auth: BaseBearerTokenAuthenticationProvider,
+        base_url: str,
+    ) -> T:
+        adapter = HttpxRequestAdapter(auth, base_url=base_url, http_client=self._rest_http_client)
+        adapter.base_url = base_url
+        client = client_type(adapter)
+        client.path_parameters["base_url"] = base_url
+        return client
+
+
+    async def aclose(self) -> None:
+        await self._rest_http_client.aclose()
+        await self.graphql.aclose()
+
+    async def close(self) -> None:
+        await self.aclose()
+

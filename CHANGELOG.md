@@ -1,0 +1,65 @@
+# ChangeLog
+
+## 0.1.0 (09/22/2026)
+
+- The following clients were added:
+  - `FulfillmentClient`
+  - `LogisticsClient`
+  - `PostOrderApiClient`
+- The following operations were added to `OrderManagementGraphQLClient`:
+  - `add_listings_to_return_rule_listing_group`
+  - `append_seller_return_response_rule`
+  - `append_seller_return_to_address_rule`
+  - `approve_contract_cancellation`
+  - `approve_return`
+  - `attach_return_shipment_label`
+  - `bulk_update_item_commitment_tags`
+  - `bulk_update_order_tags`
+  - `bulk_update_purchase_quotes`
+  - `commit_to_purchase`
+  - `contract_cancellation`
+  - `create_in_store_return`
+  - `create_item_commitment_cancellation`
+  - `create_order_cancellation`
+  - `create_purchase_quote`
+  - `create_purchase_quote_cancellation`
+  - `create_return_rule_listing_group`
+  - `decline_contract_cancellation`
+  - `decline_return`
+  - `delete_return_rule_listing_group`
+  - `delete_seller_return_rule`
+  - `item_commitments`
+  - `item_commitments_by_ids`
+  - `mark_item_commitments_paid`
+  - `mark_orders_paid`
+  - `order_inquiry`
+  - `order_line_items_by_ids`
+  - `order_return`
+  - `orders`
+  - `orders_by_ids`
+  - `process_order_inquiry_refund`
+  - `process_return_refund`
+  - `propose_keep_item_with_partial_refund`
+  - `provide_rma_number`
+  - `provide_shipment_info_for_item_not_received_inquiry`
+  - `purchase_quote_line_items_by_ids`
+  - `purchase_quotes`
+  - `purchase_quotes_by_ids`
+  - `record_return_label_sent_offline`
+  - `record_return_received`
+  - `request_purchase_quote`
+  - `return_rule_listing_group`
+  - `seller_contract_cancellations`
+  - `seller_order_inquiries`
+  - `seller_order_returns`
+  - `seller_return_preference`
+  - `send_order_inquiry_message`
+  - `send_return_message`
+  - `submit_order_inquiry_referral`
+  - `submit_return_referral`
+  - `update_seller_return_response_rule_condition`
+  - `update_seller_return_response_rules_priorities`
+  - `update_seller_return_rule_status`
+  - `update_seller_return_to_address_rule_condition`
+  - `update_seller_return_to_address_rules_priorities`
+  - `update_seller_rma_preference`
