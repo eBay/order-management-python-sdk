@@ -13,6 +13,7 @@
 # limitations under the License.
 
 from __future__ import annotations
+import datetime
 from collections.abc import Callable
 from dataclasses import dataclass, field
 from kiota_abstractions.serialization import AdditionalDataHolder, Parsable, ParseNode, SerializationWriter
@@ -33,7 +34,7 @@ class OrderRefund(AdditionalDataHolder, Parsable):
     # This field shows the refund amount for an order. This container is always returned for each refund.<br><br><span class="tablenote"><strong>Note:</strong> The refund amount shown is the seller's <em>net amount</em> received from the sale/transaction. eBay-collected tax will not be included in this amount, so the actual amount of the buyer's refund may be higher than this value.</span>
     amount: Optional[Amount] = None
     # The date and time that the refund was issued. This timestamp is in <a href="https://www.iso.org/iso-8601-date-and-time-format.html" title="https://www.iso.org " target="_blank">ISO&nbsp;8601</a> format, which uses the 24-hour Universal Coordinated Time (UTC) clock. This field is not returned until the refund has been issued. <br><br><strong>Format:</strong> <code>[YYYY]-[MM]-[DD]T[hh]:[mm]:[ss].[sss]Z</code> <br><strong>Example:</strong> <code>2015-08-04T19:09:02.768Z</code>
-    refund_date: Optional[str] = None
+    refund_date: Optional[datetime.datetime] = None
     # Unique identifier of a refund that was initiated for an order through the <strong>issueRefund</strong> method. If the <strong>issueRefund</strong> method was used to issue one or more refunds at the line item level, these refund identifiers are returned at the line item level instead (<strong>lineItems.refunds.refundId</strong> field).<br><br> A <strong>refundId</strong> value is returned in the response of the <strong>issueRefund</strong> method, and this same value will be returned in the <a href="/develop/api/sell/fulfillment_api#sell-fulfillment_api-order-getorder" target="_blank">getOrder</a> and <a href="/develop/api/sell/fulfillment_api#sell-fulfillment_api-order-getorders" target="_blank">getOrders</a> responses for pending and completed refunds. For other refunds, see the <strong>refundReferenceId</strong> field.
     refund_id: Optional[str] = None
     # The eBay-generated unique identifier for the refund. This field is not returned until the refund has been issued.
@@ -65,7 +66,7 @@ class OrderRefund(AdditionalDataHolder, Parsable):
 
         fields: dict[str, Callable[[Any], None]] = {
             "amount": lambda n : setattr(self, 'amount', n.get_object_value(Amount)),
-            "refundDate": lambda n : setattr(self, 'refund_date', n.get_str_value()),
+            "refundDate": lambda n : setattr(self, 'refund_date', n.get_datetime_value()),
             "refundId": lambda n : setattr(self, 'refund_id', n.get_str_value()),
             "refundReferenceId": lambda n : setattr(self, 'refund_reference_id', n.get_str_value()),
             "refundStatus": lambda n : setattr(self, 'refund_status', n.get_enum_value(RefundStatusEnum)),
@@ -81,7 +82,7 @@ class OrderRefund(AdditionalDataHolder, Parsable):
         if writer is None:
             raise TypeError("writer cannot be null.")
         writer.write_object_value("amount", self.amount)
-        writer.write_str_value("refundDate", self.refund_date)
+        writer.write_datetime_value("refundDate", self.refund_date)
         writer.write_str_value("refundId", self.refund_id)
         writer.write_str_value("refundReferenceId", self.refund_reference_id)
         writer.write_enum_value("refundStatus", self.refund_status)

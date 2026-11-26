@@ -13,6 +13,7 @@
 # limitations under the License.
 
 from __future__ import annotations
+import datetime
 from collections.abc import Callable
 from dataclasses import dataclass, field
 from kiota_abstractions.serialization import AdditionalDataHolder, Parsable, ParseNode, SerializationWriter
@@ -31,11 +32,11 @@ class LineItemFulfillmentInstructions(AdditionalDataHolder, Parsable):
     # Although this field is still returned, it can be ignored since eBay Guaranteed Delivery is no longer a supported feature on any marketplace. This field may get removed from the schema in the future.
     guaranteed_delivery: Optional[bool] = None
     # The estimated latest date and time that the buyer can expect to receive the line item based on the seller's stated handling time and the transit times of the available shipping service options. The seller must pay extra attention to this date, as a failure to deliver by this date/time can result in a 'Late shipment' seller defect, and can affect seller level and Top-Rated Seller status. In addition to the seller defect, buyers will be eligible for a shipping cost refund, and will also be eligible to return the item for a full refund (with no return shipping charge) if they choose. <br><br><span class="tablenote"><strong>Note:</strong> This timestamp is in <a href="https://www.iso.org/iso-8601-date-and-time-format.html" title="https://www.iso.org " target="_blank">ISO&nbsp;8601</a> format, which uses the 24-hour Universal Coordinated Time (UTC) clock. <br><br><strong>Format:</strong> <code>[YYYY]-[MM]-[DD]T[hh]:[mm]:[ss].[sss]Z</code> <br><strong>Example:</strong> <code>2015-08-04T19:09:02.768Z</code></span>
-    max_estimated_delivery_date: Optional[str] = None
+    max_estimated_delivery_date: Optional[datetime.datetime] = None
     # The estimated earliest date and time that the buyer can expect to receive the line item based on the seller's stated handling time and the transit times of the available shipping service options.<br><br><span class="tablenote"><strong>Note:</strong> This timestamp is in <a href="https://www.iso.org/iso-8601-date-and-time-format.html" title="https://www.iso.org " target="_blank">ISO&nbsp;8601</a> format, which uses the 24-hour Universal Coordinated Time (UTC) clock. <br><br><strong>Format:</strong> <code>[YYYY]-[MM]-[DD]T[hh]:[mm]:[ss].[sss]Z</code> <br><strong>Example:</strong> <code>2015-08-04T19:09:02.768Z</code></span>
-    min_estimated_delivery_date: Optional[str] = None
+    min_estimated_delivery_date: Optional[datetime.datetime] = None
     # The latest date and time by which the seller should ship line item in order to meet the expected delivery window. This timestamp will be set by eBay based on time of purchase and the seller's stated handling time. The seller must pay extra attention to this date, as a failure to physically ship the line item by this date/time can result in a 'Late shipment' seller defect, and can affect seller level and Top-Rated Seller status. In addition to the seller defect, buyers will be eligible for a shipping cost refund, and will also be eligible to return the item for a full refund (with no return shipping charge) if they choose. <br><br><span class="tablenote"><strong>Note:</strong> This timestamp is in <a href="https://www.iso.org/iso-8601-date-and-time-format.html" title="https://www.iso.org " target="_blank">ISO&nbsp;8601</a> format, which uses the 24-hour Universal Coordinated Time (UTC) clock. <br><br><strong>Format:</strong> <code>[YYYY]-[MM]-[DD]T[hh]:[mm]:[ss].[sss]Z</code> <br><strong>Example:</strong> <code>2015-08-04T19:09:02.768Z</code></span>
-    ship_by_date: Optional[str] = None
+    ship_by_date: Optional[datetime.datetime] = None
     # This field is reserved for internal or future use. <!-- Source time zone. This is time zone id from Olson database. Example: America/Los_Angeles. Ship by date is calculated relative to this time zone. -->
     source_time_zone: Optional[str] = None
     
@@ -58,9 +59,9 @@ class LineItemFulfillmentInstructions(AdditionalDataHolder, Parsable):
         fields: dict[str, Callable[[Any], None]] = {
             "destinationTimeZone": lambda n : setattr(self, 'destination_time_zone', n.get_str_value()),
             "guaranteedDelivery": lambda n : setattr(self, 'guaranteed_delivery', n.get_bool_value()),
-            "maxEstimatedDeliveryDate": lambda n : setattr(self, 'max_estimated_delivery_date', n.get_str_value()),
-            "minEstimatedDeliveryDate": lambda n : setattr(self, 'min_estimated_delivery_date', n.get_str_value()),
-            "shipByDate": lambda n : setattr(self, 'ship_by_date', n.get_str_value()),
+            "maxEstimatedDeliveryDate": lambda n : setattr(self, 'max_estimated_delivery_date', n.get_datetime_value()),
+            "minEstimatedDeliveryDate": lambda n : setattr(self, 'min_estimated_delivery_date', n.get_datetime_value()),
+            "shipByDate": lambda n : setattr(self, 'ship_by_date', n.get_datetime_value()),
             "sourceTimeZone": lambda n : setattr(self, 'source_time_zone', n.get_str_value()),
         }
         return fields
@@ -75,9 +76,9 @@ class LineItemFulfillmentInstructions(AdditionalDataHolder, Parsable):
             raise TypeError("writer cannot be null.")
         writer.write_str_value("destinationTimeZone", self.destination_time_zone)
         writer.write_bool_value("guaranteedDelivery", self.guaranteed_delivery)
-        writer.write_str_value("maxEstimatedDeliveryDate", self.max_estimated_delivery_date)
-        writer.write_str_value("minEstimatedDeliveryDate", self.min_estimated_delivery_date)
-        writer.write_str_value("shipByDate", self.ship_by_date)
+        writer.write_datetime_value("maxEstimatedDeliveryDate", self.max_estimated_delivery_date)
+        writer.write_datetime_value("minEstimatedDeliveryDate", self.min_estimated_delivery_date)
+        writer.write_datetime_value("shipByDate", self.ship_by_date)
         writer.write_str_value("sourceTimeZone", self.source_time_zone)
         writer.write_additional_data_value(self.additional_data)
     

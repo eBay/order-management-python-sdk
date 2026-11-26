@@ -13,6 +13,7 @@
 # limitations under the License.
 
 from __future__ import annotations
+import datetime
 from collections.abc import Callable
 from dataclasses import dataclass, field
 from kiota_abstractions.serialization import AdditionalDataHolder, Parsable, ParseNode, SerializationWriter
@@ -35,9 +36,9 @@ class LinkedOrderLineItem(AdditionalDataHolder, Parsable):
     # The unique identifier of the linked order line item.
     line_item_id: Optional[str] = None
     # The end of the date range in which the linked line item is expected to be delivered to the shipping address.
-    max_estimated_delivery_date: Optional[str] = None
+    max_estimated_delivery_date: Optional[datetime.datetime] = None
     # The beginning of the date range in which the linked line item is expected to be delivered to the shipping address.
-    min_estimated_delivery_date: Optional[str] = None
+    min_estimated_delivery_date: Optional[datetime.datetime] = None
     # The unique identifier of the order to which the linked line item belongs.
     order_id: Optional[str] = None
     # The eBay user ID of the seller who sold the linked line item. For example, the user ID of the tire seller.<br><br><span class="tablenote"><strong>Note:</strong> Effective September 26, 2025, select developers will no longer receive username data for U.S. users through this field. Instead, an immutable user ID will be returned in its place. For more information, please refer to <a href="/api-docs/static/data-handling-update.html" target="_blank">Data Handling Compliance</a>. </span>
@@ -72,8 +73,8 @@ class LinkedOrderLineItem(AdditionalDataHolder, Parsable):
         fields: dict[str, Callable[[Any], None]] = {
             "lineItemAspects": lambda n : setattr(self, 'line_item_aspects', n.get_collection_of_object_values(NameValuePair)),
             "lineItemId": lambda n : setattr(self, 'line_item_id', n.get_str_value()),
-            "maxEstimatedDeliveryDate": lambda n : setattr(self, 'max_estimated_delivery_date', n.get_str_value()),
-            "minEstimatedDeliveryDate": lambda n : setattr(self, 'min_estimated_delivery_date', n.get_str_value()),
+            "maxEstimatedDeliveryDate": lambda n : setattr(self, 'max_estimated_delivery_date', n.get_datetime_value()),
+            "minEstimatedDeliveryDate": lambda n : setattr(self, 'min_estimated_delivery_date', n.get_datetime_value()),
             "orderId": lambda n : setattr(self, 'order_id', n.get_str_value()),
             "sellerId": lambda n : setattr(self, 'seller_id', n.get_str_value()),
             "shipments": lambda n : setattr(self, 'shipments', n.get_collection_of_object_values(TrackingInfo)),
@@ -91,8 +92,8 @@ class LinkedOrderLineItem(AdditionalDataHolder, Parsable):
             raise TypeError("writer cannot be null.")
         writer.write_collection_of_object_values("lineItemAspects", self.line_item_aspects)
         writer.write_str_value("lineItemId", self.line_item_id)
-        writer.write_str_value("maxEstimatedDeliveryDate", self.max_estimated_delivery_date)
-        writer.write_str_value("minEstimatedDeliveryDate", self.min_estimated_delivery_date)
+        writer.write_datetime_value("maxEstimatedDeliveryDate", self.max_estimated_delivery_date)
+        writer.write_datetime_value("minEstimatedDeliveryDate", self.min_estimated_delivery_date)
         writer.write_str_value("orderId", self.order_id)
         writer.write_str_value("sellerId", self.seller_id)
         writer.write_collection_of_object_values("shipments", self.shipments)

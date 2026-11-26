@@ -13,6 +13,7 @@
 # limitations under the License.
 
 from __future__ import annotations
+import datetime
 from collections.abc import Callable
 from dataclasses import dataclass, field
 from kiota_abstractions.serialization import AdditionalDataHolder, Parsable, ParseNode, SerializationWriter
@@ -31,7 +32,7 @@ class PaymentHold(AdditionalDataHolder, Parsable):
     additional_data: dict[str, Any] = field(default_factory=dict)
 
     # The date and time that the payment being held is expected to be released to the seller. This timestamp is in <a href="https://www.iso.org/iso-8601-date-and-time-format.html " title="https://www.iso.org " target="_blank">ISO&nbsp;8601</a> format, which uses the 24-hour Universal Coordinated Time (UTC) clock. This field will be returned if known by eBay. <br><br><strong>Format:</strong> <code>[YYYY]-[MM]-[DD]T[hh]:[mm]:[ss].[sss]Z</code> <br><strong>Example:</strong> <code>2015-08-04T19:09:02.768Z</code>
-    expected_release_date: Optional[str] = None
+    expected_release_date: Optional[datetime.datetime] = None
     # The monetary amount of the payment being held. This field is always returned with the <strong>paymentHolds</strong> array. 
     hold_amount: Optional[Amount] = None
     # The reason that the payment is being held. A seller's payment may be held for a number of reasons, including when the seller is new, the seller's level is below standard, or if a return case or 'Significantly not as described' case is pending against the seller. This field is always returned with the <strong>paymentHolds</strong> array.
@@ -39,7 +40,7 @@ class PaymentHold(AdditionalDataHolder, Parsable):
     # The current stage or condition of the hold. This field is always returned with the <strong>paymentHolds</strong> array.<br><br><strong>Applicable values:</strong><ul><li><code>HELD</code></li><li><code>HELD_PENDING</code></li><li><code>NOT_HELD</code></li><li><code>RELEASE_CONFIRMED</code></li><li><code>RELEASE_FAILED</code></li><li><code>RELEASE_PENDING</code></li><li><code>RELEASED</code></li></ul>
     hold_state: Optional[str] = None
     # The date and time that the payment being held was actually released to the seller. This timestamp is in <a href="https://www.iso.org/iso-8601-date-and-time-format.html " title="https://www.iso.org " target="_blank">ISO&nbsp;8601</a> format, which uses the 24-hour Universal Coordinated Time (UTC) clock. This field is not returned until the seller's payment is actually released into the seller's account.<br><br><strong>Format:</strong> <code>[YYYY]-[MM]-[DD]T[hh]:[mm]:[ss].[sss]Z</code> <br><strong>Example:</strong> <code>2015-08-04T19:09:02.768Z</code>
-    release_date: Optional[str] = None
+    release_date: Optional[datetime.datetime] = None
     # A list of one or more possible actions that the seller can take to expedite the release of the payment hold.
     seller_actions_to_release: Optional[list[SellerActionsToRelease]] = None
     
@@ -66,11 +67,11 @@ class PaymentHold(AdditionalDataHolder, Parsable):
         from .seller_actions_to_release import SellerActionsToRelease
 
         fields: dict[str, Callable[[Any], None]] = {
-            "expectedReleaseDate": lambda n : setattr(self, 'expected_release_date', n.get_str_value()),
+            "expectedReleaseDate": lambda n : setattr(self, 'expected_release_date', n.get_datetime_value()),
             "holdAmount": lambda n : setattr(self, 'hold_amount', n.get_object_value(Amount)),
             "holdReason": lambda n : setattr(self, 'hold_reason', n.get_str_value()),
             "holdState": lambda n : setattr(self, 'hold_state', n.get_str_value()),
-            "releaseDate": lambda n : setattr(self, 'release_date', n.get_str_value()),
+            "releaseDate": lambda n : setattr(self, 'release_date', n.get_datetime_value()),
             "sellerActionsToRelease": lambda n : setattr(self, 'seller_actions_to_release', n.get_collection_of_object_values(SellerActionsToRelease)),
         }
         return fields
@@ -83,11 +84,11 @@ class PaymentHold(AdditionalDataHolder, Parsable):
         """
         if writer is None:
             raise TypeError("writer cannot be null.")
-        writer.write_str_value("expectedReleaseDate", self.expected_release_date)
+        writer.write_datetime_value("expectedReleaseDate", self.expected_release_date)
         writer.write_object_value("holdAmount", self.hold_amount)
         writer.write_str_value("holdReason", self.hold_reason)
         writer.write_str_value("holdState", self.hold_state)
-        writer.write_str_value("releaseDate", self.release_date)
+        writer.write_datetime_value("releaseDate", self.release_date)
         writer.write_collection_of_object_values("sellerActionsToRelease", self.seller_actions_to_release)
         writer.write_additional_data_value(self.additional_data)
     

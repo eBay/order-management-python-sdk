@@ -29,18 +29,14 @@ from .clients.graphql.order_management_graphql_client import (
 )
 from .clients.rest.fulfillment_client import FulfillmentClient
 from .clients.rest.logistics_client import LogisticsClient
-from .clients.rest.post_order_api_client import PostOrderApiClient
 from .configuration.kiota_auth_provider import KiotaAuthProvider
 from .configuration.order_management_configuration import (
     OrderManagementConfiguration,
 )
 from .generated_kiota.fulfillment.fulfillment_api_client import FulfillmentApiClient
 from .generated_kiota.logistics.logistics_api_client import LogisticsApiClient
-from .generated_kiota.post_order_api.post_order_api_api_client import (
-    PostOrderApiApiClient,
-)
 
-T = TypeVar("T", FulfillmentApiClient, LogisticsApiClient, PostOrderApiApiClient)
+T = TypeVar("T", FulfillmentApiClient, LogisticsApiClient)
 
 
 class OrderManagementClient:
@@ -61,9 +57,6 @@ class OrderManagementClient:
         )
         self.logistics = LogisticsClient(
             self._create_kiota_client(LogisticsApiClient, auth, config.get_logistics_base_url()), config
-        )
-        self.post_order_api = PostOrderApiClient(
-            self._create_kiota_client(PostOrderApiApiClient, auth, config.get_post_order_api_base_url()), config
         )
         dynamic = DynamicGraphQLClient(config)
         self._graphql_http_client: httpx.AsyncClient = httpx.AsyncClient(

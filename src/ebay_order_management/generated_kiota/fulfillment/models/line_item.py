@@ -21,9 +21,11 @@ from typing import Any, Optional, TYPE_CHECKING, Union
 if TYPE_CHECKING:
     from .amount import Amount
     from .applied_promotion import AppliedPromotion
+    from .combine_shipping import CombineShipping
     from .delivery_cost import DeliveryCost
     from .ebay_collected_charges import EbayCollectedCharges
     from .ebay_collect_and_remit_tax import EbayCollectAndRemitTax
+    from .ebay_live_context import EbayLiveContext
     from .gift_details import GiftDetails
     from .item_location import ItemLocation
     from .line_item_fulfillment_instructions import LineItemFulfillmentInstructions
@@ -34,6 +36,7 @@ if TYPE_CHECKING:
     from .marketplace_id_enum import MarketplaceIdEnum
     from .name_value_pair import NameValuePair
     from .property_ import Property_
+    from .purchase_source_enum import PurchaseSourceEnum
     from .sold_format_enum import SoldFormatEnum
     from .tax import Tax
 
@@ -47,6 +50,8 @@ class LineItem(AdditionalDataHolder, Parsable):
 
     # This array contains information about one or more sales promotions or discounts applied to the line item. It is always returned, but will be returned as an empty array if no special sales promotions or discounts apply to the order line item.
     applied_promotions: Optional[list[AppliedPromotion]] = None
+    # This container is returned only if the line item is associated with a combine-shipping group. It contains details about the combine-shipping window for the line item.
+    combine_shipping: Optional[CombineShipping] = None
     # This array is only returned for a Parts & Accessory item and identifies the buyer's motor vehicle that is compatible with the part or accessory.
     compatibility_properties: Optional[list[Property_]] = None
     # This container consists of a breakdown of all costs associated with the fulfillment of the line item.
@@ -57,6 +62,8 @@ class LineItem(AdditionalDataHolder, Parsable):
     ebay_collect_and_remit_taxes: Optional[list[EbayCollectAndRemitTax]] = None
     # This container consists of a breakdown of costs that are collected by eBay from the buyer for this order. <br><br><span class="tablenote"><strong>Note:</strong> Currently, this container is returned only if eBay is directly charging the buyer for eBay shipping.</span>
     ebay_collected_charges: Optional[EbayCollectedCharges] = None
+    # This container is returned only if the line item was purchased through an eBay Live event. It contains details about the associated eBay Live event.
+    ebay_live_context: Optional[EbayLiveContext] = None
     # This container consists of information that is needed by the seller to send a digital gift card to the buyer or recipient of the digital gift card. This container is only returned and applicable for digital gift card line items.
     gift_details: Optional[GiftDetails] = None
     # This container field describes the physical location of the order line item.<br><br><span class="tablenote"><strong>Note:</strong> If the item is shipped from a fulfillment center location through the Multi&#8209;Warehouse Program, this container will return the location details of the fulfillment center closest to the buyer.</span>
@@ -81,6 +88,8 @@ class LineItem(AdditionalDataHolder, Parsable):
     properties: Optional[LineItemProperties] = None
     # The unique identifier of the eBay marketplace where the line item was listed. Often, the <strong>listingMarketplaceId</strong> and the <strong>purchaseMarketplaceId</strong> identifier are the same, but there are occasions when an item will surface on multiple eBay marketplaces.
     purchase_marketplace_id: Optional[MarketplaceIdEnum] = None
+    # This enumeration value indicates the channel through which the line item was purchased.
+    purchase_source: Optional[PurchaseSourceEnum] = None
     # The number of units of the line item in the order. These are represented as a group by a single <strong>lineItemId</strong>.
     quantity: Optional[int] = None
     # This array is always returned, but it is returned as an empty array unless the seller has submitted a partial or full refund to the buyer for the order. If a refund has occurred, the refund amount and refund date will be shown for each refund.
@@ -116,9 +125,11 @@ class LineItem(AdditionalDataHolder, Parsable):
         """
         from .amount import Amount
         from .applied_promotion import AppliedPromotion
+        from .combine_shipping import CombineShipping
         from .delivery_cost import DeliveryCost
         from .ebay_collected_charges import EbayCollectedCharges
         from .ebay_collect_and_remit_tax import EbayCollectAndRemitTax
+        from .ebay_live_context import EbayLiveContext
         from .gift_details import GiftDetails
         from .item_location import ItemLocation
         from .line_item_fulfillment_instructions import LineItemFulfillmentInstructions
@@ -129,14 +140,17 @@ class LineItem(AdditionalDataHolder, Parsable):
         from .marketplace_id_enum import MarketplaceIdEnum
         from .name_value_pair import NameValuePair
         from .property_ import Property_
+        from .purchase_source_enum import PurchaseSourceEnum
         from .sold_format_enum import SoldFormatEnum
         from .tax import Tax
 
         from .amount import Amount
         from .applied_promotion import AppliedPromotion
+        from .combine_shipping import CombineShipping
         from .delivery_cost import DeliveryCost
         from .ebay_collected_charges import EbayCollectedCharges
         from .ebay_collect_and_remit_tax import EbayCollectAndRemitTax
+        from .ebay_live_context import EbayLiveContext
         from .gift_details import GiftDetails
         from .item_location import ItemLocation
         from .line_item_fulfillment_instructions import LineItemFulfillmentInstructions
@@ -147,16 +161,19 @@ class LineItem(AdditionalDataHolder, Parsable):
         from .marketplace_id_enum import MarketplaceIdEnum
         from .name_value_pair import NameValuePair
         from .property_ import Property_
+        from .purchase_source_enum import PurchaseSourceEnum
         from .sold_format_enum import SoldFormatEnum
         from .tax import Tax
 
         fields: dict[str, Callable[[Any], None]] = {
             "appliedPromotions": lambda n : setattr(self, 'applied_promotions', n.get_collection_of_object_values(AppliedPromotion)),
+            "combineShipping": lambda n : setattr(self, 'combine_shipping', n.get_object_value(CombineShipping)),
             "compatibilityProperties": lambda n : setattr(self, 'compatibility_properties', n.get_collection_of_object_values(Property_)),
             "deliveryCost": lambda n : setattr(self, 'delivery_cost', n.get_object_value(DeliveryCost)),
             "discountedLineItemCost": lambda n : setattr(self, 'discounted_line_item_cost', n.get_object_value(Amount)),
             "ebayCollectAndRemitTaxes": lambda n : setattr(self, 'ebay_collect_and_remit_taxes', n.get_collection_of_object_values(EbayCollectAndRemitTax)),
             "ebayCollectedCharges": lambda n : setattr(self, 'ebay_collected_charges', n.get_object_value(EbayCollectedCharges)),
+            "ebayLiveContext": lambda n : setattr(self, 'ebay_live_context', n.get_object_value(EbayLiveContext)),
             "giftDetails": lambda n : setattr(self, 'gift_details', n.get_object_value(GiftDetails)),
             "itemLocation": lambda n : setattr(self, 'item_location', n.get_object_value(ItemLocation)),
             "legacyItemId": lambda n : setattr(self, 'legacy_item_id', n.get_str_value()),
@@ -169,6 +186,7 @@ class LineItem(AdditionalDataHolder, Parsable):
             "listingMarketplaceId": lambda n : setattr(self, 'listing_marketplace_id', n.get_enum_value(MarketplaceIdEnum)),
             "properties": lambda n : setattr(self, 'properties', n.get_object_value(LineItemProperties)),
             "purchaseMarketplaceId": lambda n : setattr(self, 'purchase_marketplace_id', n.get_enum_value(MarketplaceIdEnum)),
+            "purchaseSource": lambda n : setattr(self, 'purchase_source', n.get_enum_value(PurchaseSourceEnum)),
             "quantity": lambda n : setattr(self, 'quantity', n.get_int_value()),
             "refunds": lambda n : setattr(self, 'refunds', n.get_collection_of_object_values(LineItemRefund)),
             "sku": lambda n : setattr(self, 'sku', n.get_str_value()),
@@ -189,11 +207,13 @@ class LineItem(AdditionalDataHolder, Parsable):
         if writer is None:
             raise TypeError("writer cannot be null.")
         writer.write_collection_of_object_values("appliedPromotions", self.applied_promotions)
+        writer.write_object_value("combineShipping", self.combine_shipping)
         writer.write_collection_of_object_values("compatibilityProperties", self.compatibility_properties)
         writer.write_object_value("deliveryCost", self.delivery_cost)
         writer.write_object_value("discountedLineItemCost", self.discounted_line_item_cost)
         writer.write_collection_of_object_values("ebayCollectAndRemitTaxes", self.ebay_collect_and_remit_taxes)
         writer.write_object_value("ebayCollectedCharges", self.ebay_collected_charges)
+        writer.write_object_value("ebayLiveContext", self.ebay_live_context)
         writer.write_object_value("giftDetails", self.gift_details)
         writer.write_object_value("itemLocation", self.item_location)
         writer.write_str_value("legacyItemId", self.legacy_item_id)
@@ -206,6 +226,7 @@ class LineItem(AdditionalDataHolder, Parsable):
         writer.write_enum_value("listingMarketplaceId", self.listing_marketplace_id)
         writer.write_object_value("properties", self.properties)
         writer.write_enum_value("purchaseMarketplaceId", self.purchase_marketplace_id)
+        writer.write_enum_value("purchaseSource", self.purchase_source)
         writer.write_int_value("quantity", self.quantity)
         writer.write_collection_of_object_values("refunds", self.refunds)
         writer.write_str_value("sku", self.sku)

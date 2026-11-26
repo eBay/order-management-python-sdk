@@ -81,6 +81,7 @@ class OrdersByIdsOrdersByIdsOrdersByIdsPartialFailureOrdersLogisticsFulfillmentP
     typename__: Literal[
         "DigitalDeliveryStep",
         "LogisticsStep",
+        "PackageDropOffStep",
         "PickupStep",
         "ServiceStep",
         "ShippingStep",
@@ -137,6 +138,7 @@ class OrdersByIdsOrdersByIdsOrdersByIdsSuccessOrdersLogisticsFulfillmentPlanLogi
     typename__: Literal[
         "DigitalDeliveryStep",
         "LogisticsStep",
+        "PackageDropOffStep",
         "PickupStep",
         "ServiceStep",
         "ShippingStep",

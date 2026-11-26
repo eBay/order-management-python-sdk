@@ -28,7 +28,9 @@ from typing import Any, Optional, TYPE_CHECKING, Union
 from warnings import warn
 
 if TYPE_CHECKING:
+    from ...models.error_response import ErrorResponse
     from ...models.order import Order
+    from .get_field_groups_query_parameter_type import GetFieldGroupsQueryParameterType
     from .issue_refund.issue_refund_request_builder import Issue_refundRequestBuilder
     from .shipping_fulfillment.shipping_fulfillment_request_builder import Shipping_fulfillmentRequestBuilder
 
@@ -54,11 +56,18 @@ class OrderItemRequestBuilder(BaseRequestBuilder):
         request_info = self.to_get_request_information(
             request_configuration
         )
+        from ...models.error_response import ErrorResponse
+
+        error_mapping: dict[str, type[ParsableFactory]] = {
+            "400": ErrorResponse,
+            "404": ErrorResponse,
+            "500": ErrorResponse,
+        }
         if not self.request_adapter:
             raise Exception("Http core is null") 
         from ...models.order import Order
 
-        return await self.request_adapter.send_async(request_info, Order, None)
+        return await self.request_adapter.send_async(request_info, Order, error_mapping)
     
     def to_get_request_information(self,request_configuration: Optional[RequestConfiguration[OrderItemRequestBuilderGetQueryParameters]] = None) -> RequestInformation:
         """
@@ -117,7 +126,7 @@ class OrderItemRequestBuilder(BaseRequestBuilder):
             return original_name
         
         # This parameter lets you control what is returned in the response.<br><br><span class="tablenote"><strong>Note:</strong> The only presently supported value is <code>TAX_BREAKDOWN</code>. This field group adds addition fields to the response that return a breakdown of taxes and fees.</span>
-        field_groups: Optional[str] = None
+        field_groups: Optional[GetFieldGroupsQueryParameterType] = None
 
     
     @dataclass

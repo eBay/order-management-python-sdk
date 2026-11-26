@@ -13,6 +13,7 @@
 # limitations under the License.
 
 from __future__ import annotations
+import datetime
 from collections.abc import Callable
 from dataclasses import dataclass, field
 from kiota_abstractions.serialization import AdditionalDataHolder, Parsable, ParseNode, SerializationWriter
@@ -35,7 +36,7 @@ class CancelStatus(AdditionalDataHolder, Parsable):
     # The state of the order with regard to cancellation. This field is always returned, and if there are no cancellation requests, a value of <code>NONE_REQUESTED</code> is returned. 
     cancel_state: Optional[CancelStateEnum] = None
     # The date and time the order was cancelled, if applicable. This timestamp is in <a href="https://www.iso.org/iso-8601-date-and-time-format.html " title="https://www.iso.org " target="_blank">ISO&nbsp;8601</a> format, which uses the 24-hour Universal Coordinated Time (UTC) clock. <br><br><strong>Format:</strong> <code>[YYYY]-[MM]-[DD]T[hh]:[mm]:[ss].[sss]Z</code> <br><strong>Example:</strong> <code>2015-08-04T19:09:02.768Z</code>
-    cancelled_date: Optional[str] = None
+    cancelled_date: Optional[datetime.datetime] = None
     
     @staticmethod
     def create_from_discriminator_value(parse_node: ParseNode) -> CancelStatus:
@@ -62,7 +63,7 @@ class CancelStatus(AdditionalDataHolder, Parsable):
         fields: dict[str, Callable[[Any], None]] = {
             "cancelRequests": lambda n : setattr(self, 'cancel_requests', n.get_collection_of_object_values(CancelRequest)),
             "cancelState": lambda n : setattr(self, 'cancel_state', n.get_enum_value(CancelStateEnum)),
-            "cancelledDate": lambda n : setattr(self, 'cancelled_date', n.get_str_value()),
+            "cancelledDate": lambda n : setattr(self, 'cancelled_date', n.get_datetime_value()),
         }
         return fields
     
@@ -76,7 +77,7 @@ class CancelStatus(AdditionalDataHolder, Parsable):
             raise TypeError("writer cannot be null.")
         writer.write_collection_of_object_values("cancelRequests", self.cancel_requests)
         writer.write_enum_value("cancelState", self.cancel_state)
-        writer.write_str_value("cancelledDate", self.cancelled_date)
+        writer.write_datetime_value("cancelledDate", self.cancelled_date)
         writer.write_additional_data_value(self.additional_data)
     
 

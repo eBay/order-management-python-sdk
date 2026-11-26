@@ -36,11 +36,6 @@ kiota generate -l python -d specs/openapi/logistics.json \
   -c LogisticsApiClient -n ebay_order_management.generated_kiota.logistics \
   -o src/ebay_order_management/generated_kiota/logistics --ebc --co
 
-echo "Generating PostOrderApiApiClient..."
-kiota generate -l python -d specs/openapi/post-order-api.json \
-  -c PostOrderApiApiClient -n ebay_order_management.generated_kiota.post_order_api \
-  -o src/ebay_order_management/generated_kiota/post_order_api --ebc --co
-
 CODEGEN_PYTHON=""
 for candidate in python3.12 python3.11 python3.10 python3; do
   if command -v "$candidate" >/dev/null 2>&1; then

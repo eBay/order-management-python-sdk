@@ -13,6 +13,7 @@
 # limitations under the License.
 
 from __future__ import annotations
+import datetime
 from collections.abc import Callable
 from dataclasses import dataclass, field
 from kiota_abstractions.serialization import AdditionalDataHolder, Parsable, ParseNode, SerializationWriter
@@ -32,9 +33,9 @@ class AppointmentDetails(AdditionalDataHolder, Parsable):
     additional_data: dict[str, Any] = field(default_factory=dict)
 
     # The date and time the appointment ends, formatted as an <a href="https://www.iso.org/iso-8601-date-and-time-format.html " title="https://www.iso.org " target="_blank">ISO&nbsp;8601</a> string, which is based on the 24-hour Coordinated Universal Time (UTC) clock. Required for tire installation. <br><br><strong>Format:</strong> <code>[YYYY]-[MM]-[DD]T[hh]:[mm]:[ss].[sss]Z</code> <br><strong>Example:</strong> <code>2022-10-28T00:00:00.000Z</code>
-    appointment_end_time: Optional[str] = None
+    appointment_end_time: Optional[datetime.datetime] = None
     # The date and time the appointment begins, formatted as an <a href="https://www.iso.org/iso-8601-date-and-time-format.html " title="https://www.iso.org " target="_blank">ISO&nbsp;8601</a> string, which is based on the 24-hour Coordinated Universal Time (UTC) clock.  <br><br><strong>Format:</strong> <code>[YYYY]-[MM]-[DD]T[hh]:[mm]:[ss].[sss]Z</code> <br><strong>Example:</strong> <code>2022-10-28T00:10:00.000Z</code>
-    appointment_start_time: Optional[str] = None
+    appointment_start_time: Optional[datetime.datetime] = None
     # The status of the appointment.
     appointment_status: Optional[AppointmentStatusEnum] = None
     # The type of appointment. <code>MACRO</code> appointments only have a start time (not bounded with end time). <code>TIME_SLOT</code> appointments have a period (both start time and end time). Required for tire installation.
@@ -69,8 +70,8 @@ class AppointmentDetails(AdditionalDataHolder, Parsable):
         from .appointment_window_enum import AppointmentWindowEnum
 
         fields: dict[str, Callable[[Any], None]] = {
-            "appointmentEndTime": lambda n : setattr(self, 'appointment_end_time', n.get_str_value()),
-            "appointmentStartTime": lambda n : setattr(self, 'appointment_start_time', n.get_str_value()),
+            "appointmentEndTime": lambda n : setattr(self, 'appointment_end_time', n.get_datetime_value()),
+            "appointmentStartTime": lambda n : setattr(self, 'appointment_start_time', n.get_datetime_value()),
             "appointmentStatus": lambda n : setattr(self, 'appointment_status', n.get_enum_value(AppointmentStatusEnum)),
             "appointmentType": lambda n : setattr(self, 'appointment_type', n.get_enum_value(AppointmentTypeEnum)),
             "appointmentWindow": lambda n : setattr(self, 'appointment_window', n.get_enum_value(AppointmentWindowEnum)),
@@ -86,8 +87,8 @@ class AppointmentDetails(AdditionalDataHolder, Parsable):
         """
         if writer is None:
             raise TypeError("writer cannot be null.")
-        writer.write_str_value("appointmentEndTime", self.appointment_end_time)
-        writer.write_str_value("appointmentStartTime", self.appointment_start_time)
+        writer.write_datetime_value("appointmentEndTime", self.appointment_end_time)
+        writer.write_datetime_value("appointmentStartTime", self.appointment_start_time)
         writer.write_enum_value("appointmentStatus", self.appointment_status)
         writer.write_enum_value("appointmentType", self.appointment_type)
         writer.write_enum_value("appointmentWindow", self.appointment_window)

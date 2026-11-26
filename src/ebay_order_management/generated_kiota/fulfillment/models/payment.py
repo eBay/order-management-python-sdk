@@ -13,6 +13,7 @@
 # limitations under the License.
 
 from __future__ import annotations
+import datetime
 from collections.abc import Callable
 from dataclasses import dataclass, field
 from kiota_abstractions.serialization import AdditionalDataHolder, Parsable, ParseNode, SerializationWriter
@@ -35,7 +36,7 @@ class Payment(AdditionalDataHolder, Parsable):
     # The amount that seller receives for the order via the payment method mentioned in <strong>Payment.paymentMethod</strong>.<br><br><span class="tablenote"><strong>Note:</strong> For orders that are subject to eBay 'Collect and Remit' tax, which includes US state-mandated sales tax, Federal and Provincial Sales Tax in Canada, 'Good and Services' tax in Canada, Australia, and New Zealand, and VAT collected for UK or EU, the 'Collect and Remit' tax amount for the order will be included in this <strong>amount.value</strong> field (and in the <strong>amount.convertedFromValue</strong> field if currency conversion is applicable).<br><br> To determine if 'Collect and Remit' taxes were added into this <strong>totalDueSeller</strong> value, the user can check for the corresponding <strong>lineItems.ebayCollectAndRemitTaxes</strong> and the <strong>lineItems.taxes</strong> containers in the response. If both of these containers appear for one or more line items in the response with the following <strong>taxType</strong> values, the 'Collect and Remit' tax amount that the buyer paid is included in this amount:<ul><li><code>STATE_SALES_TAX</code>: US</li><li><code>PROVINCE_SALES_TAX</code>: Provincial Sales Tax in Canada</li><li><code>GST</code>: Canada, Australia, and New Zealand</li><li><code>VAT</code>: UK and EU countries</li></ul></span>
     amount: Optional[Amount] = None
     # The date and time that the payment was received by the seller. This field will not be returned if buyer has yet to pay for the order. This timestamp is in <a href="https://www.iso.org/iso-8601-date-and-time-format.html" title="https://www.iso.org " target="_blank">ISO&nbsp;8601</a> format, which uses the 24-hour Universal Coordinated Time (UTC) clock. <br><br><strong>Format:</strong> <code>[YYYY]-[MM]-[DD]T[hh]:[mm]:[ss].[sss]Z</code> <br><strong>Example:</strong> <code>2015-08-04T19:09:02.768Z</code>
-    payment_date: Optional[str] = None
+    payment_date: Optional[datetime.datetime] = None
     # This container is only returned if eBay is temporarily holding the seller's funds for the order. If a payment hold has been placed on the order, this container includes the reason for the payment hold, the expected release date of the funds into the seller's account, the current state of the hold, and as soon as the payment hold has been released, the actual release date.
     payment_holds: Optional[list[PaymentHold]] = None
     # The payment method used to pay for the order. See the <strong>PaymentMethodTypeEnum</strong> type for more information on the payment methods.<br><br><span class="tablenote"><strong>Note:</strong> Effective September 26, 2025, access to buyer payment details for U.S. users will be limited to select developers. All other developers will receive a value of "CustomCode" in place of buyer payment details. For more information, please refer to <a href="/api-docs/static/data-handling-update.html" target="_blank">Data Handling Compliance</a>.</span>
@@ -73,7 +74,7 @@ class Payment(AdditionalDataHolder, Parsable):
 
         fields: dict[str, Callable[[Any], None]] = {
             "amount": lambda n : setattr(self, 'amount', n.get_object_value(Amount)),
-            "paymentDate": lambda n : setattr(self, 'payment_date', n.get_str_value()),
+            "paymentDate": lambda n : setattr(self, 'payment_date', n.get_datetime_value()),
             "paymentHolds": lambda n : setattr(self, 'payment_holds', n.get_collection_of_object_values(PaymentHold)),
             "paymentMethod": lambda n : setattr(self, 'payment_method', n.get_enum_value(PaymentMethodTypeEnum)),
             "paymentReferenceId": lambda n : setattr(self, 'payment_reference_id', n.get_str_value()),
@@ -90,7 +91,7 @@ class Payment(AdditionalDataHolder, Parsable):
         if writer is None:
             raise TypeError("writer cannot be null.")
         writer.write_object_value("amount", self.amount)
-        writer.write_str_value("paymentDate", self.payment_date)
+        writer.write_datetime_value("paymentDate", self.payment_date)
         writer.write_collection_of_object_values("paymentHolds", self.payment_holds)
         writer.write_enum_value("paymentMethod", self.payment_method)
         writer.write_str_value("paymentReferenceId", self.payment_reference_id)

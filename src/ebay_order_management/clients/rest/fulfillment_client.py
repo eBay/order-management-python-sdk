@@ -29,6 +29,12 @@ from ...generated_kiota.fulfillment.fulfillment_api_client import FulfillmentApi
 from ...generated_kiota.fulfillment.models.upload_evidence_file_payment_dispute_response import (
     UploadEvidenceFilePaymentDisputeResponse,
 )
+from ...generated_kiota.fulfillment.order.get_field_groups_query_parameter_type import (
+    GetFieldGroupsQueryParameterType as GetFieldGroupsQueryParameterTypeGetFieldGroupsQueryParameterType,
+)
+from ...generated_kiota.fulfillment.order.item.get_field_groups_query_parameter_type import (
+    GetFieldGroupsQueryParameterType as GetFieldGroupsQueryParameterTypeGetFieldGroupsQueryParameterType2,
+)
 from ...generated_kiota.fulfillment.order.item.order_item_request_builder import (
     OrderItemRequestBuilder,
 )
@@ -84,6 +90,9 @@ if TYPE_CHECKING:
     from ...generated_kiota.fulfillment.models.shipping_fulfillment_paged_collection import (
         ShippingFulfillmentPagedCollection,
     )
+    from ...generated_kiota.fulfillment.models.shipping_tracking_details import (
+        ShippingTrackingDetails,
+    )
     from ...generated_kiota.fulfillment.models.update_evidence_payment_dispute_request import (
         UpdateEvidencePaymentDisputeRequest,
     )
@@ -97,7 +106,7 @@ class FulfillmentClient(KiotaRestClient):
         self,
         order_id: str,
         *,
-        field_groups: Optional[str] = None,
+        field_groups: Optional["GetFieldGroupsQueryParameterTypeGetFieldGroupsQueryParameterType2"] = None,
         access_token: Optional[str] = None,
         request_options: Optional[RequestOptions] = None,
     ) -> Optional["Order"]:
@@ -111,7 +120,7 @@ class FulfillmentClient(KiotaRestClient):
     async def get_orders(
         self,
         *,
-        field_groups: Optional[str] = None,
+        field_groups: Optional["GetFieldGroupsQueryParameterTypeGetFieldGroupsQueryParameterType"] = None,
         filter: Optional[str] = None,
         limit: Optional[str] = None,
         offset: Optional[str] = None,
@@ -320,6 +329,21 @@ class FulfillmentClient(KiotaRestClient):
         await self._run(
             access_token,
             lambda: self._kiota.payment_dispute.by_payment_dispute_id(payment_dispute_id).update_evidence.post(body, request_configuration=config),
+        )
+        return None
+
+    async def create_additional_shipping_fulfillment(
+        self,
+        order_id: str,
+        body: "ShippingTrackingDetails",
+        *,
+        access_token: Optional[str] = None,
+        request_options: Optional[RequestOptions] = None,
+    ) -> None:
+        config = self._request_configuration(request_options)
+        await self._run(
+            access_token,
+            lambda: self._kiota.order.by_order_id(order_id).shipping_fulfillment.create_additional.post(body, request_configuration=config),
         )
         return None
 

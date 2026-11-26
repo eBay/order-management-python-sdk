@@ -13,6 +13,7 @@
 # limitations under the License.
 
 from __future__ import annotations
+import datetime
 from collections.abc import Callable
 from dataclasses import dataclass, field
 from kiota_abstractions.serialization import AdditionalDataHolder, Parsable, ParseNode, SerializationWriter
@@ -36,7 +37,7 @@ class ShippingFulfillment(AdditionalDataHolder, Parsable):
     # The tracking number provided by the shipping carrier for the package shipped in this fulfillment. This field is returned if available.
     shipment_tracking_number: Optional[str] = None
     # The date and time that the fulfillment package was shipped. This timestamp is in <a href="https://www.iso.org/iso-8601-date-and-time-format.html " title="https://www.iso.org " target="_blank">ISO&nbsp;8601</a> format, which uses the 24-hour Universal Coordinated Time (UTC) clock. This field should only be returned if the package has been shipped.<br><br><strong>Format:</strong> <code>[YYYY]-[MM]-[DD]T[hh]:[mm]:[ss].[sss]Z</code> <br><strong>Example:</strong> <code>2015-08-04T19:09:02.768Z</code>
-    shipped_date: Optional[str] = None
+    shipped_date: Optional[datetime.datetime] = None
     # The eBay code identifying the shipping carrier for this fulfillment. This field is returned if available. <br><br><span class="tablenote"><strong>Note:</strong> The Trading API's <strong>ShippingCarrierCodeType</strong> enumeration type contains the most current list of eBay shipping carrier codes and the countries served by each carrier. See <a href="https://developer.ebay.com/Devzone/XML/docs/Reference/eBay/types/ShippingCarrierCodeType.html " target="_blank">ShippingCarrierCodeType</a>.</span>
     shipping_carrier_code: Optional[str] = None
     
@@ -64,7 +65,7 @@ class ShippingFulfillment(AdditionalDataHolder, Parsable):
             "fulfillmentId": lambda n : setattr(self, 'fulfillment_id', n.get_str_value()),
             "lineItems": lambda n : setattr(self, 'line_items', n.get_collection_of_object_values(LineItemReference)),
             "shipmentTrackingNumber": lambda n : setattr(self, 'shipment_tracking_number', n.get_str_value()),
-            "shippedDate": lambda n : setattr(self, 'shipped_date', n.get_str_value()),
+            "shippedDate": lambda n : setattr(self, 'shipped_date', n.get_datetime_value()),
             "shippingCarrierCode": lambda n : setattr(self, 'shipping_carrier_code', n.get_str_value()),
         }
         return fields
@@ -80,7 +81,7 @@ class ShippingFulfillment(AdditionalDataHolder, Parsable):
         writer.write_str_value("fulfillmentId", self.fulfillment_id)
         writer.write_collection_of_object_values("lineItems", self.line_items)
         writer.write_str_value("shipmentTrackingNumber", self.shipment_tracking_number)
-        writer.write_str_value("shippedDate", self.shipped_date)
+        writer.write_datetime_value("shippedDate", self.shipped_date)
         writer.write_str_value("shippingCarrierCode", self.shipping_carrier_code)
         writer.write_additional_data_value(self.additional_data)
     

@@ -15,7 +15,7 @@
 from enum import Enum
 
 class OrderFulfillmentStatus(str, Enum):
-    FULFILLED = "FULFILLED",
-    IN_PROGRESS = "IN_PROGRESS",
     NOT_STARTED = "NOT_STARTED",
+    IN_PROGRESS = "IN_PROGRESS",
+    FULFILLED = "FULFILLED",
 

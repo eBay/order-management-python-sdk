@@ -64,6 +64,7 @@ class OrdersOrdersSellerOrdersOrdersLogisticsFulfillmentPlanLogisticsPlanSteps(
     typename__: Literal[
         "DigitalDeliveryStep",
         "LogisticsStep",
+        "PackageDropOffStep",
         "PickupStep",
         "ServiceStep",
         "ShippingStep",

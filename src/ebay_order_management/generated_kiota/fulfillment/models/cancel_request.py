@@ -13,6 +13,7 @@
 # limitations under the License.
 
 from __future__ import annotations
+import datetime
 from collections.abc import Callable
 from dataclasses import dataclass, field
 from kiota_abstractions.serialization import AdditionalDataHolder, Parsable, ParseNode, SerializationWriter
@@ -30,7 +31,7 @@ class CancelRequest(AdditionalDataHolder, Parsable):
     additional_data: dict[str, Any] = field(default_factory=dict)
 
     # This string is the date and time that the order cancellation was completed, if applicable. This timestamp is in <a href="https://www.iso.org/iso-8601-date-and-time-format.html " title="https://www.iso.org " target="_blank">ISO&nbsp;8601</a> format, which uses the 24-hour Universal Coordinated Time (UTC) clock. This field is not returned until the cancellation request has actually been approved by the seller.<br><br><strong>Format:</strong> <code>[YYYY]-[MM]-[DD]T[hh]:[mm]:[ss].[sss]Z</code> <br><strong>Example:</strong> <code>2015-08-04T19:09:02.768Z</code>
-    cancel_completed_date: Optional[str] = None
+    cancel_completed_date: Optional[datetime.datetime] = None
     # This string value indicates the party who made the initial cancellation request. This is typically, either the 'Buyer' or 'Seller'. If a cancellation request has been made, this field should be returned.
     cancel_initiator: Optional[str] = None
     # This string indicates the reason why the <strong>cancelInitiator</strong> initiated the cancellation request. Cancellation reasons for a buyer might include 'order placed by mistake' or 'order won't arrive in time'. For a seller, a typical cancellation reason is 'out of stock'. If a cancellation request has been made, this field should be returned.
@@ -40,7 +41,7 @@ class CancelRequest(AdditionalDataHolder, Parsable):
     # The current stage or condition of the cancellation request. This field is returned for each cancellation request.
     cancel_request_state: Optional[CancelRequestStateEnum] = None
     # This string is the date and time that the order cancellation was requested. This timestamp is in <a href="https://www.iso.org/iso-8601-date-and-time-format.html " title="https://www.iso.org " target="_blank">ISO&nbsp;8601</a> format, which uses the 24-hour Universal Coordinated Time (UTC) clock. This field is returned for each cancellation request.<br><br><strong>Format:</strong> <code>[YYYY]-[MM]-[DD]T[hh]:[mm]:[ss].[sss]Z</code> <br><strong>Example:</strong> <code>2015-08-04T19:09:02.768Z</code>
-    cancel_requested_date: Optional[str] = None
+    cancel_requested_date: Optional[datetime.datetime] = None
     
     @staticmethod
     def create_from_discriminator_value(parse_node: ParseNode) -> CancelRequest:
@@ -63,12 +64,12 @@ class CancelRequest(AdditionalDataHolder, Parsable):
         from .cancel_request_state_enum import CancelRequestStateEnum
 
         fields: dict[str, Callable[[Any], None]] = {
-            "cancelCompletedDate": lambda n : setattr(self, 'cancel_completed_date', n.get_str_value()),
+            "cancelCompletedDate": lambda n : setattr(self, 'cancel_completed_date', n.get_datetime_value()),
             "cancelInitiator": lambda n : setattr(self, 'cancel_initiator', n.get_str_value()),
             "cancelReason": lambda n : setattr(self, 'cancel_reason', n.get_str_value()),
             "cancelRequestId": lambda n : setattr(self, 'cancel_request_id', n.get_str_value()),
             "cancelRequestState": lambda n : setattr(self, 'cancel_request_state', n.get_enum_value(CancelRequestStateEnum)),
-            "cancelRequestedDate": lambda n : setattr(self, 'cancel_requested_date', n.get_str_value()),
+            "cancelRequestedDate": lambda n : setattr(self, 'cancel_requested_date', n.get_datetime_value()),
         }
         return fields
     
@@ -80,12 +81,12 @@ class CancelRequest(AdditionalDataHolder, Parsable):
         """
         if writer is None:
             raise TypeError("writer cannot be null.")
-        writer.write_str_value("cancelCompletedDate", self.cancel_completed_date)
+        writer.write_datetime_value("cancelCompletedDate", self.cancel_completed_date)
         writer.write_str_value("cancelInitiator", self.cancel_initiator)
         writer.write_str_value("cancelReason", self.cancel_reason)
         writer.write_str_value("cancelRequestId", self.cancel_request_id)
         writer.write_enum_value("cancelRequestState", self.cancel_request_state)
-        writer.write_str_value("cancelRequestedDate", self.cancel_requested_date)
+        writer.write_datetime_value("cancelRequestedDate", self.cancel_requested_date)
         writer.write_additional_data_value(self.additional_data)
     
 

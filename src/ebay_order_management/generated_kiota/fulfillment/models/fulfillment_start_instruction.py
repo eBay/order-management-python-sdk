@@ -13,6 +13,7 @@
 # limitations under the License.
 
 from __future__ import annotations
+import datetime
 from collections.abc import Callable
 from dataclasses import dataclass, field
 from kiota_abstractions.serialization import AdditionalDataHolder, Parsable, ParseNode, SerializationWriter
@@ -44,9 +45,9 @@ class FulfillmentStartInstruction(AdditionalDataHolder, Parsable):
     # The enumeration value returned in this field indicates the method of fulfillment that will be used to deliver this set of line items (this package) to the buyer. This field will have a value of <code>SHIP_TO</code> if the <strong>ebaySupportedFulfillment</strong> field is returned with a value of <code>true</code>. See the <strong>FulfillmentInstructionsType</strong> definition for more information about different fulfillment types.
     fulfillment_instructions_type: Optional[FulfillmentInstructionsType] = None
     # This is the estimated latest date that the fulfillment will be completed. This timestamp is in <a href="https://www.iso.org/iso-8601-date-and-time-format.html " title="https://www.iso.org " target="_blank">ISO&nbsp;8601</a> format, which uses the 24-hour Universal Coordinated Time (UTC) clock. This field is not returned ifthe value of the <strong>fulfillmentInstructionsType</strong> field is <code>DIGITAL</code> or <code>PREPARE_FOR_PICKUP</code>.  <br><br><strong>Format:</strong> <code>[YYYY]-[MM]-[DD]T[hh]:[mm]:[ss].[sss]Z</code> <br><strong>Example:</strong> <code>2015-08-04T19:09:02.768Z</code>
-    max_estimated_delivery_date: Optional[str] = None
+    max_estimated_delivery_date: Optional[datetime.datetime] = None
     # This is the estimated earliest date that the fulfillment will be completed. This timestamp is in <a href="https://www.iso.org/iso-8601-date-and-time-format.html " title="https://www.iso.org " target="_blank">ISO&nbsp;8601</a> format, which uses the 24-hour Universal Coordinated Time (UTC) clock. This field is not returned if  the value of the <strong>fulfillmentInstructionsType</strong> field is <code>DIGITAL</code> or <code>PREPARE_FOR_PICKUP</code>.  <br><br><strong>Format:</strong> <code>[YYYY]-[MM]-[DD]T[hh]:[mm]:[ss].[sss]Z</code> <br><strong>Example:</strong> <code>2015-08-04T19:09:02.768Z</code>
-    min_estimated_delivery_date: Optional[str] = None
+    min_estimated_delivery_date: Optional[datetime.datetime] = None
     # This container is only returned for In-Store Pickup orders, and it indicates the specific merchant's store where the buyer will pick up the order. The In-Store Pickup feature is supported in the US, Canada, UK, Germany, and Australia marketplaces.
     pickup_step: Optional[PickupStep] = None
     # This container consists of shipping information for this fulfillment, including the shipping carrier, the shipping service option, and the shipment destination. This container is not returned if the value of the <strong>fulfillmentInstructionsType</strong> field is <code>DIGITAL</code>, or for In-Store Pickup orders. <br><br> For Click and Collect orders, the shipping destination will be a brick-and-mortar store where the buyer will pick up the order.
@@ -86,8 +87,8 @@ class FulfillmentStartInstruction(AdditionalDataHolder, Parsable):
             "ebaySupportedFulfillment": lambda n : setattr(self, 'ebay_supported_fulfillment', n.get_bool_value()),
             "finalDestinationAddress": lambda n : setattr(self, 'final_destination_address', n.get_object_value(Address)),
             "fulfillmentInstructionsType": lambda n : setattr(self, 'fulfillment_instructions_type', n.get_enum_value(FulfillmentInstructionsType)),
-            "maxEstimatedDeliveryDate": lambda n : setattr(self, 'max_estimated_delivery_date', n.get_str_value()),
-            "minEstimatedDeliveryDate": lambda n : setattr(self, 'min_estimated_delivery_date', n.get_str_value()),
+            "maxEstimatedDeliveryDate": lambda n : setattr(self, 'max_estimated_delivery_date', n.get_datetime_value()),
+            "minEstimatedDeliveryDate": lambda n : setattr(self, 'min_estimated_delivery_date', n.get_datetime_value()),
             "pickupStep": lambda n : setattr(self, 'pickup_step', n.get_object_value(PickupStep)),
             "shippingStep": lambda n : setattr(self, 'shipping_step', n.get_object_value(ShippingStep)),
         }
@@ -106,8 +107,8 @@ class FulfillmentStartInstruction(AdditionalDataHolder, Parsable):
         writer.write_bool_value("ebaySupportedFulfillment", self.ebay_supported_fulfillment)
         writer.write_object_value("finalDestinationAddress", self.final_destination_address)
         writer.write_enum_value("fulfillmentInstructionsType", self.fulfillment_instructions_type)
-        writer.write_str_value("maxEstimatedDeliveryDate", self.max_estimated_delivery_date)
-        writer.write_str_value("minEstimatedDeliveryDate", self.min_estimated_delivery_date)
+        writer.write_datetime_value("maxEstimatedDeliveryDate", self.max_estimated_delivery_date)
+        writer.write_datetime_value("minEstimatedDeliveryDate", self.min_estimated_delivery_date)
         writer.write_object_value("pickupStep", self.pickup_step)
         writer.write_object_value("shippingStep", self.shipping_step)
         writer.write_additional_data_value(self.additional_data)

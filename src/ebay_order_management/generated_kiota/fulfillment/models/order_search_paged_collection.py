@@ -19,7 +19,7 @@ from kiota_abstractions.serialization import AdditionalDataHolder, Parsable, Par
 from typing import Any, Optional, TYPE_CHECKING, Union
 
 if TYPE_CHECKING:
-    from .error_detail_v3 import ErrorDetailV3
+    from .error_detail import ErrorDetail
     from .order import Order
 
 @dataclass
@@ -45,7 +45,7 @@ class OrderSearchPagedCollection(AdditionalDataHolder, Parsable):
     # The total number of orders in the results set based on the current input criteria.<br><br><span class="tablenote"><strong>Note:</strong> If no orders are found, this field is returned with a value of <code>0</code>.</span>
     total: Optional[int] = None
     # This array is returned if one or more errors or warnings occur with the call request.
-    warnings: Optional[list[ErrorDetailV3]] = None
+    warnings: Optional[list[ErrorDetail]] = None
     
     @staticmethod
     def create_from_discriminator_value(parse_node: ParseNode) -> OrderSearchPagedCollection:
@@ -63,10 +63,10 @@ class OrderSearchPagedCollection(AdditionalDataHolder, Parsable):
         The deserialization information for the current model
         Returns: dict[str, Callable[[ParseNode], None]]
         """
-        from .error_detail_v3 import ErrorDetailV3
+        from .error_detail import ErrorDetail
         from .order import Order
 
-        from .error_detail_v3 import ErrorDetailV3
+        from .error_detail import ErrorDetail
         from .order import Order
 
         fields: dict[str, Callable[[Any], None]] = {
@@ -77,7 +77,7 @@ class OrderSearchPagedCollection(AdditionalDataHolder, Parsable):
             "orders": lambda n : setattr(self, 'orders', n.get_collection_of_object_values(Order)),
             "prev": lambda n : setattr(self, 'prev', n.get_str_value()),
             "total": lambda n : setattr(self, 'total', n.get_int_value()),
-            "warnings": lambda n : setattr(self, 'warnings', n.get_collection_of_object_values(ErrorDetailV3)),
+            "warnings": lambda n : setattr(self, 'warnings', n.get_collection_of_object_values(ErrorDetail)),
         }
         return fields
     

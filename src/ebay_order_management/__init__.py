@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from .client import OrderManagementClient
 from .clients.graphql import DynamicGraphQLClient, OrderManagementGraphQLClient
-from .clients.rest import FulfillmentClient, LogisticsClient, PostOrderApiClient
+from .clients.rest import FulfillmentClient, LogisticsClient
 from .configuration import (
     KiotaAuthProvider,
     OrderManagementConfiguration,
@@ -21,7 +21,6 @@ __all__ = [
     "KiotaAuthProvider",
     "FulfillmentClient",
     "LogisticsClient",
-    "PostOrderApiClient",
     "DynamicGraphQLClient",
     "OrderManagementGraphQLClient",
     "OrderManagementException",

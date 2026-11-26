@@ -14,9 +14,6 @@
 
 from typing import Any
 
-from .add_listings_to_return_rule_listing_group import (
-    AddListingsToReturnRuleListingGroup,
-)
 from .append_seller_return_response_rule import AppendSellerReturnResponseRule
 from .append_seller_return_to_address_rule import AppendSellerReturnToAddressRule
 from .approve_contract_cancellation import ApproveContractCancellation
@@ -28,19 +25,15 @@ from .bulk_update_order_tags import BulkUpdateOrderTags
 from .bulk_update_purchase_quotes import BulkUpdatePurchaseQuotes
 from .commit_to_purchase import CommitToPurchase
 from .contract_cancellation import ContractCancellation
-from .create_in_store_return import CreateInStoreReturn
 from .create_item_commitment_cancellation import CreateItemCommitmentCancellation
 from .create_order_cancellation import CreateOrderCancellation
 from .create_purchase_quote import CreatePurchaseQuote
 from .create_purchase_quote_cancellation import CreatePurchaseQuoteCancellation
-from .create_return_rule_listing_group import CreateReturnRuleListingGroup
 from .decline_contract_cancellation import DeclineContractCancellation
 from .decline_return import DeclineReturn
-from .delete_return_rule_listing_group import DeleteReturnRuleListingGroup
 from .delete_seller_return_rule import DeleteSellerReturnRule
 from .enums import ExchangeAmountScenario
 from .input_types import (
-    AddListingsToReturnRuleListingGroupInput,
     AppendSellerReturnResponseRuleInput,
     AppendSellerReturnToAddressRuleInput,
     ApproveContractCancellationInput,
@@ -51,15 +44,12 @@ from .input_types import (
     BulkUpdatePurchaseQuotesInput,
     CommitToPurchaseInput,
     ContractCancellationInput,
-    CreateInStoreReturnInput,
     CreateItemCommitmentCancellationInput,
     CreateOrderCancellationInput,
     CreatePurchaseQuoteCancellationInput,
     CreatePurchaseQuoteInput,
-    CreateReturnRuleListingGroupInput,
     DeclineContractCancellationInput,
     DeclineReturnInput,
-    DeleteReturnRuleListingGroupInput,
     DeleteSellerReturnRuleInput,
     ItemCommitmentsByIdsInput,
     ItemCommitmentsInput,
@@ -81,7 +71,6 @@ from .input_types import (
     RecordReturnLabelSentOfflineInput,
     RecordReturnReceivedInput,
     RequestPurchaseQuoteInput,
-    ReturnRuleListingGroupInput,
     SellerContractCancellationsInput,
     SellerOrderInquiriesInput,
     SellerOrderReturnsInput,
@@ -119,7 +108,6 @@ from .purchase_quotes_by_ids import PurchaseQuotesByIds
 from .record_return_label_sent_offline import RecordReturnLabelSentOffline
 from .record_return_received import RecordReturnReceived
 from .request_purchase_quote import RequestPurchaseQuote
-from .return_rule_listing_group import ReturnRuleListingGroup
 from .seller_contract_cancellations import SellerContractCancellations
 from .seller_order_inquiries import SellerOrderInquiries
 from .seller_order_returns import SellerOrderReturns
@@ -149,62 +137,6 @@ def gql(q: str) -> str:
 
 
 class OrderManagementGraphQLGeneratedClient(AsyncBaseClient):
-    async def add_listings_to_return_rule_listing_group(
-        self, input: AddListingsToReturnRuleListingGroupInput, **kwargs: Any
-    ) -> AddListingsToReturnRuleListingGroup:
-        query = gql("""
-            mutation AddListingsToReturnRuleListingGroup($input: AddListingsToReturnRuleListingGroupInput!) {
-              addListingsToReturnRuleListingGroup(input: $input) {
-                __typename
-                ... on ReturnRuleFeatureNotEnabledError {
-                  errorCode
-                  errorMessage
-                }
-                ... on ReturnRuleListingGroup {
-                  listings {
-                    listingId
-                  }
-                  groupName
-                  pagination {
-                    previousCursor
-                    nextCursor
-                  }
-                  returnRuleListingGroupId
-                }
-                ... on ReturnRuleListingGroupDuplicateListingError {
-                  duplicateListingIds
-                  errorCode
-                  errorMessage
-                }
-                ... on ReturnRuleListingGroupMaxSizeExceededError {
-                  errorCode
-                  errorMessage
-                  groupListingLimit
-                }
-                ... on ReturnRuleListingGroupNotFoundError {
-                  errorCode
-                  errorMessage
-                  returnRuleListingGroupId
-                }
-                ... on ReturnRuleListingIdsPerRequestLimitExceededError {
-                  errorCode
-                  errorMessage
-                  perRequestLimit
-                  requestedCount
-                }
-              }
-            }
-            """)
-        variables: dict[str, object] = {"input": input}
-        response = await self.execute(
-            query=query,
-            operation_name="AddListingsToReturnRuleListingGroup",
-            variables=variables,
-            **kwargs,
-        )
-        data = self.get_data(response)
-        return AddListingsToReturnRuleListingGroup.model_validate(data)
-
     async def append_seller_return_response_rule(
         self, input: AppendSellerReturnResponseRuleInput, **kwargs: Any
     ) -> AppendSellerReturnResponseRule:
@@ -1004,231 +936,6 @@ class OrderManagementGraphQLGeneratedClient(AsyncBaseClient):
         data = self.get_data(response)
         return ContractCancellation.model_validate(data)
 
-    async def create_in_store_return(
-        self, input: CreateInStoreReturnInput, **kwargs: Any
-    ) -> CreateInStoreReturn:
-        query = gql("""
-            mutation CreateInStoreReturn($input: CreateInStoreReturnInput!) {
-              createInStoreReturn(input: $input) {
-                __typename
-                ... on OrderReturn {
-                  returnId
-                  status {
-                    __typename
-                    code
-                    displayText
-                    ... on ReturnRequested {
-                      code
-                      displayText
-                    }
-                    ... on ReturnOpen {
-                      code
-                      displayText
-                    }
-                    ... on ReturnDeclined {
-                      code
-                      displayText
-                    }
-                    ... on ReturnCancelled {
-                      code
-                      displayText
-                    }
-                    ... on ReturnClosed {
-                      code
-                      displayText
-                    }
-                  }
-                  closedAt
-                  requester
-                  requestedAt
-                  sellerAvailableActions {
-                    respondByAction {
-                      respondAction {
-                        __typename
-                        code
-                        displayText
-                      }
-                      responseDueAt
-                    }
-                    secondaryActions {
-                      __typename
-                      code
-                      displayText
-                    }
-                  }
-                  refunds {
-                    refundId
-                  }
-                  cases {
-                    caseId
-                    status {
-                      __typename
-                      code
-                      displayText
-                    }
-                    reason {
-                      __typename
-                      displayText
-                      code
-                    }
-                    latestDecision {
-                      decidedAt
-                      decisionId
-                      inFavorOf
-                      note
-                      outcomes {
-                        __typename
-                        code
-                        displayText
-                      }
-                      reviewRequest {
-                        reason {
-                          __typename
-                          code
-                          displayText
-                        }
-                        requestedAt
-                        requester
-                        requesterNote
-                      }
-                    }
-                    initiator
-                  }
-                }
-                ... on ReturnCreationNotAllowedError {
-                  errorCode
-                  errorMessage
-                  returnIneligibilityReasons {
-                    __typename
-                    code
-                    displayMessage
-                    orderLineItem {
-                      orderLineItemId
-                      buyerNotes
-                      createdAt
-                      updatedAt
-                    }
-                    ... on ReturnIneligibleReturnNotAccepted {
-                      code
-                      displayMessage
-                      orderLineItem {
-                        orderLineItemId
-                      }
-                    }
-                    ... on ReturnIneligibleQuantityExceeded {
-                      code
-                      displayMessage
-                      orderLineItem {
-                        orderLineItemId
-                      }
-                      requestedQuantity
-                      returnableQuantity
-                    }
-                    ... on ReturnIneligibleReasonNotAllowed {
-                      code
-                      displayMessage
-                      orderLineItem {
-                        orderLineItemId
-                      }
-                      allowedReasons {
-                        __typename
-                        code
-                        displayText
-                      }
-                    }
-                    ... on ReturnIneligibleInquiryExists {
-                      code
-                      displayMessage
-                      orderLineItem {
-                        orderLineItemId
-                      }
-                    }
-                    ... on ReturnIneligibleReturnExists {
-                      code
-                      displayMessage
-                      orderLineItem {
-                        orderLineItemId
-                      }
-                    }
-                    ... on ReturnIneligibleTooEarly {
-                      code
-                      displayMessage
-                      orderLineItem {
-                        orderLineItemId
-                      }
-                    }
-                    ... on ReturnIneligibleReturnWindowElapsed {
-                      code
-                      displayMessage
-                      orderLineItem {
-                        orderLineItemId
-                      }
-                    }
-                    ... on ReturnIneligibleRefundIssued {
-                      code
-                      displayMessage
-                      orderLineItem {
-                        orderLineItemId
-                      }
-                    }
-                    ... on ReturnIneligiblePaymentDisputeExists {
-                      code
-                      displayMessage
-                      orderLineItem {
-                        orderLineItemId
-                      }
-                    }
-                    ... on ReturnIneligibleInStoreReturnNotSupported {
-                      code
-                      displayMessage
-                      orderLineItem {
-                        orderLineItemId
-                      }
-                    }
-                    ... on ReturnIneligibleCancellationExists {
-                      code
-                      displayMessage
-                      orderLineItem {
-                        orderLineItemId
-                      }
-                    }
-                  }
-                }
-                ... on OrderLineItemNotFoundError {
-                  errorCode
-                  errorMessage
-                  requestedLineItemIds
-                }
-                ... on CreateInStoreReturnInputValidationError {
-                  errorCode
-                  errorMessage
-                  violations {
-                    __typename
-                    code
-                    displayMessage
-                  }
-                }
-                ... on MultipleLineItemReturnNotSupportedError {
-                  errorCode
-                  maxAllowed
-                }
-                ... on ReturnRequestLineItemRequiredError {
-                  errorCode
-                  errorMessage
-                }
-              }
-            }
-            """)
-        variables: dict[str, object] = {"input": input}
-        response = await self.execute(
-            query=query,
-            operation_name="CreateInStoreReturn",
-            variables=variables,
-            **kwargs,
-        )
-        data = self.get_data(response)
-        return CreateInStoreReturn.model_validate(data)
-
     async def create_item_commitment_cancellation(
         self, input: CreateItemCommitmentCancellationInput, **kwargs: Any
     ) -> CreateItemCommitmentCancellation:
@@ -1449,75 +1156,6 @@ class OrderManagementGraphQLGeneratedClient(AsyncBaseClient):
         )
         data = self.get_data(response)
         return CreatePurchaseQuoteCancellation.model_validate(data)
-
-    async def create_return_rule_listing_group(
-        self, input: CreateReturnRuleListingGroupInput, **kwargs: Any
-    ) -> CreateReturnRuleListingGroup:
-        query = gql("""
-            mutation CreateReturnRuleListingGroup($input: CreateReturnRuleListingGroupInput!) {
-              createReturnRuleListingGroup(input: $input) {
-                __typename
-                ... on ReturnRuleListingGroup {
-                  returnRuleListingGroupId
-                  groupName
-                  listings {
-                    listingId
-                  }
-                  pagination {
-                    nextCursor
-                    previousCursor
-                  }
-                }
-                ... on ReturnRuleListingGroupInvalidNameError {
-                  errorCode
-                  errorMessage
-                  containsInvalidCharacters
-                  duplicateGroupName
-                  nameConstraint {
-                    characterLimit {
-                      minLength
-                      maxLength
-                    }
-                    allowedPattern
-                  }
-                }
-                ... on ReturnRuleListingGroupDuplicateListingError {
-                  errorCode
-                  errorMessage
-                  duplicateListingIds
-                }
-                ... on ReturnRuleListingGroupQuotaExceededError {
-                  errorCode
-                  errorMessage
-                  maxAllowedLists
-                }
-                ... on ReturnRuleFeatureNotEnabledError {
-                  errorMessage
-                  errorCode
-                }
-                ... on ReturnRuleListingGroupMaxSizeExceededError {
-                  errorCode
-                  groupListingLimit
-                  errorMessage
-                }
-                ... on ReturnRuleListingIdsPerRequestLimitExceededError {
-                  errorCode
-                  errorMessage
-                  perRequestLimit
-                  requestedCount
-                }
-              }
-            }
-            """)
-        variables: dict[str, object] = {"input": input}
-        response = await self.execute(
-            query=query,
-            operation_name="CreateReturnRuleListingGroup",
-            variables=variables,
-            **kwargs,
-        )
-        data = self.get_data(response)
-        return CreateReturnRuleListingGroup.model_validate(data)
 
     async def decline_contract_cancellation(
         self, input: DeclineContractCancellationInput, **kwargs: Any
@@ -1764,39 +1402,6 @@ class OrderManagementGraphQLGeneratedClient(AsyncBaseClient):
         )
         data = self.get_data(response)
         return DeclineReturn.model_validate(data)
-
-    async def delete_return_rule_listing_group(
-        self, input: DeleteReturnRuleListingGroupInput, **kwargs: Any
-    ) -> DeleteReturnRuleListingGroup:
-        query = gql("""
-            mutation DeleteReturnRuleListingGroup($input: DeleteReturnRuleListingGroupInput!) {
-              deleteReturnRuleListingGroup(input: $input) {
-                __typename
-                ... on DeleteReturnRuleListingGroupSuccess {
-                  groupName
-                  returnRuleListingGroupId
-                }
-                ... on ReturnRuleFeatureNotEnabledError {
-                  errorCode
-                  errorMessage
-                }
-                ... on ReturnRuleListingGroupNotFoundError {
-                  errorCode
-                  errorMessage
-                  returnRuleListingGroupId
-                }
-              }
-            }
-            """)
-        variables: dict[str, object] = {"input": input}
-        response = await self.execute(
-            query=query,
-            operation_name="DeleteReturnRuleListingGroup",
-            variables=variables,
-            **kwargs,
-        )
-        data = self.get_data(response)
-        return DeleteReturnRuleListingGroup.model_validate(data)
 
     async def delete_seller_return_rule(
         self, input: DeleteSellerReturnRuleInput, **kwargs: Any
@@ -3804,42 +3409,6 @@ class OrderManagementGraphQLGeneratedClient(AsyncBaseClient):
         )
         data = self.get_data(response)
         return RequestPurchaseQuote.model_validate(data)
-
-    async def return_rule_listing_group(
-        self, input: ReturnRuleListingGroupInput, **kwargs: Any
-    ) -> ReturnRuleListingGroup:
-        query = gql("""
-            query ReturnRuleListingGroup($input: ReturnRuleListingGroupInput!) {
-              returnRuleListingGroup(input: $input) {
-                __typename
-                ... on ReturnRuleListingGroup {
-                  returnRuleListingGroupId
-                  groupName
-                  listings {
-                    listingId
-                  }
-                  pagination {
-                    nextCursor
-                    previousCursor
-                  }
-                }
-                ... on ReturnRuleListingGroupNotFoundError {
-                  errorCode
-                  errorMessage
-                  returnRuleListingGroupId
-                }
-              }
-            }
-            """)
-        variables: dict[str, object] = {"input": input}
-        response = await self.execute(
-            query=query,
-            operation_name="ReturnRuleListingGroup",
-            variables=variables,
-            **kwargs,
-        )
-        data = self.get_data(response)
-        return ReturnRuleListingGroup.model_validate(data)
 
     async def seller_contract_cancellations(
         self, input: SellerContractCancellationsInput, **kwargs: Any

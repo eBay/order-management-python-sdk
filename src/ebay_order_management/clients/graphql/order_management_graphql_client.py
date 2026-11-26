@@ -25,8 +25,6 @@ from ...configuration.request_options import RequestOptions
 from ...configuration.token_context import TokenContext, resolve_access_token
 from ...exceptions.graphql_exception import GraphQLException
 from ...generated.graphql_client import (
-    AddListingsToReturnRuleListingGroup,
-    AddListingsToReturnRuleListingGroupInput,
     AppendSellerReturnResponseRule,
     AppendSellerReturnResponseRuleInput,
     AppendSellerReturnToAddressRule,
@@ -47,8 +45,6 @@ from ...generated.graphql_client import (
     CommitToPurchaseInput,
     ContractCancellation,
     ContractCancellationInput,
-    CreateInStoreReturn,
-    CreateInStoreReturnInput,
     CreateItemCommitmentCancellation,
     CreateItemCommitmentCancellationInput,
     CreateOrderCancellation,
@@ -57,14 +53,10 @@ from ...generated.graphql_client import (
     CreatePurchaseQuoteCancellation,
     CreatePurchaseQuoteCancellationInput,
     CreatePurchaseQuoteInput,
-    CreateReturnRuleListingGroup,
-    CreateReturnRuleListingGroupInput,
     DeclineContractCancellation,
     DeclineContractCancellationInput,
     DeclineReturn,
     DeclineReturnInput,
-    DeleteReturnRuleListingGroup,
-    DeleteReturnRuleListingGroupInput,
     DeleteSellerReturnRule,
     DeleteSellerReturnRuleInput,
     ExchangeAmountScenario,
@@ -109,8 +101,6 @@ from ...generated.graphql_client import (
     RecordReturnReceivedInput,
     RequestPurchaseQuote,
     RequestPurchaseQuoteInput,
-    ReturnRuleListingGroup,
-    ReturnRuleListingGroupInput,
     SellerContractCancellations,
     SellerContractCancellationsInput,
     SellerOrderInquiries,
@@ -160,8 +150,9 @@ class OrderManagementGraphQLClient:
         self._dynamic = dynamic
         self._config = config
         self._owns_http_client = http_client is None
+        self._url = config.get_graphql_base_url()
         self._client = OrderManagementGraphQLGeneratedClient(
-            url=config.get_graphql_base_url(),
+            url=self._url,
             http_client=http_client  # type: ignore[arg-type]
             or httpx.AsyncClient(
                 timeout=httpx.Timeout(10.0, connect=10.0, read=30.0, write=30.0),
@@ -177,6 +168,11 @@ class OrderManagementGraphQLClient:
         request_options: Optional[RequestOptions],
     ) -> T:
         token = resolve_access_token(access_token, self._config.get_access_token())
+        if not self._config.is_trusted_url(self._url):
+            raise ValueError(
+                "graphql_base_url is not trusted: it must use https, or http on a loopback host, "
+                f"and its host must be in allowed_hosts: {self._url}"
+            )
         headers = httpx.Headers(self._config.get_default_request_options().get_headers())
         if request_options is not None:
             headers.update(request_options.get_headers())
@@ -190,21 +186,6 @@ class OrderManagementGraphQLClient:
             raise GraphQLException([str(err) for err in exc.errors]) from exc
         except GraphQLClientHttpError as exc:
             raise GraphQLException([f"GraphQL HTTP {exc.status_code}"]) from exc
-
-    async def add_listings_to_return_rule_listing_group(
-        self,
-        input: AddListingsToReturnRuleListingGroupInput,
-        access_token: Optional[str] = None,
-        request_options: Optional[RequestOptions] = None,
-    ) -> AddListingsToReturnRuleListingGroup:
-        return await self._run(
-            lambda headers: self._client.add_listings_to_return_rule_listing_group(
-                input,
-                headers=headers,
-            ),
-            access_token=access_token,
-            request_options=request_options,
-        )
 
     async def append_seller_return_response_rule(
         self,
@@ -356,21 +337,6 @@ class OrderManagementGraphQLClient:
             request_options=request_options,
         )
 
-    async def create_in_store_return(
-        self,
-        input: CreateInStoreReturnInput,
-        access_token: Optional[str] = None,
-        request_options: Optional[RequestOptions] = None,
-    ) -> CreateInStoreReturn:
-        return await self._run(
-            lambda headers: self._client.create_in_store_return(
-                input,
-                headers=headers,
-            ),
-            access_token=access_token,
-            request_options=request_options,
-        )
-
     async def create_item_commitment_cancellation(
         self,
         input: CreateItemCommitmentCancellationInput,
@@ -431,21 +397,6 @@ class OrderManagementGraphQLClient:
             request_options=request_options,
         )
 
-    async def create_return_rule_listing_group(
-        self,
-        input: CreateReturnRuleListingGroupInput,
-        access_token: Optional[str] = None,
-        request_options: Optional[RequestOptions] = None,
-    ) -> CreateReturnRuleListingGroup:
-        return await self._run(
-            lambda headers: self._client.create_return_rule_listing_group(
-                input,
-                headers=headers,
-            ),
-            access_token=access_token,
-            request_options=request_options,
-        )
-
     async def decline_contract_cancellation(
         self,
         input: DeclineContractCancellationInput,
@@ -469,21 +420,6 @@ class OrderManagementGraphQLClient:
     ) -> DeclineReturn:
         return await self._run(
             lambda headers: self._client.decline_return(
-                input,
-                headers=headers,
-            ),
-            access_token=access_token,
-            request_options=request_options,
-        )
-
-    async def delete_return_rule_listing_group(
-        self,
-        input: DeleteReturnRuleListingGroupInput,
-        access_token: Optional[str] = None,
-        request_options: Optional[RequestOptions] = None,
-    ) -> DeleteReturnRuleListingGroup:
-        return await self._run(
-            lambda headers: self._client.delete_return_rule_listing_group(
                 input,
                 headers=headers,
             ),
@@ -803,21 +739,6 @@ class OrderManagementGraphQLClient:
     ) -> RequestPurchaseQuote:
         return await self._run(
             lambda headers: self._client.request_purchase_quote(
-                input,
-                headers=headers,
-            ),
-            access_token=access_token,
-            request_options=request_options,
-        )
-
-    async def return_rule_listing_group(
-        self,
-        input: ReturnRuleListingGroupInput,
-        access_token: Optional[str] = None,
-        request_options: Optional[RequestOptions] = None,
-    ) -> ReturnRuleListingGroup:
-        return await self._run(
-            lambda headers: self._client.return_rule_listing_group(
                 input,
                 headers=headers,
             ),

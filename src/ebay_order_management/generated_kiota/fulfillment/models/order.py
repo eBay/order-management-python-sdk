@@ -13,6 +13,7 @@
 # limitations under the License.
 
 from __future__ import annotations
+import datetime
 from collections.abc import Callable
 from dataclasses import dataclass, field
 from kiota_abstractions.serialization import AdditionalDataHolder, Parsable, ParseNode, SerializationWriter
@@ -45,7 +46,7 @@ class Order(AdditionalDataHolder, Parsable):
     # This container consists of order cancellation information if a cancel request has been made. This container is always returned, and if no cancel request has been made, the <strong>cancelState</strong> field is returned with a value of <code>NONE_REQUESTED</code>, and an empty <strong>cancelRequests</strong> array is also returned.
     cancel_status: Optional[CancelStatus] = None
     # The date and time that the order was created. This timestamp is in <a href="https://www.iso.org/iso-8601-date-and-time-format.html" title="https://www.iso.org " target="_blank">ISO&nbsp;8601</a> format, which uses the 24-hour Universal Coordinated Time (UTC) clock. <br><br><strong>Format:</strong> <code>[YYYY]-[MM]-[DD]T[hh]:[mm]:[ss].[sss]Z</code> <br><strong>Example:</strong> <code>2015-08-04T19:09:02.768Z</code>
-    creation_date: Optional[str] = None
+    creation_date: Optional[datetime.datetime] = None
     # This field is only returned if <code>true</code> and indicates that eBay will collect tax (US state-mandated sales tax, Federal and Provincial Sales Tax in Canada, 'Goods and Services' tax in Canada, Australia, and New Zealand, and VAT collected for UK and EU countries,) for at least one line item in the order, and remit the tax to the taxing authority of the buyer's residence. If this field is returned, the seller should search for one or more <strong>ebayCollectAndRemitTaxes</strong> containers at the line item level to get more information about the type of tax and the amount.
     ebay_collect_and_remit_tax: Optional[bool] = None
     # This array contains a list of one or more <a href="/develop/api/sell/fulfillment_api#sell-fulfillment_api-shipping_fulfillment-getshippingfulfillment" target="_blank">getShippingFulfillment</a> call URIs that can be used to retrieve shipping fulfillments that have been set up for the order.
@@ -53,7 +54,7 @@ class Order(AdditionalDataHolder, Parsable):
     # This container consists of a set of specifications for fulfilling the order, including the type of fulfillment, shipping carrier and service, shipping address, and estimated delivery window. These instructions are derived from the buyer's and seller's eBay account preferences, the listing parameters, and the buyer's checkout selections. The seller can use them as a starting point for packaging, addressing, and shipping the order.<br><br><span class="tablenote"><strong>Note:</strong> Although this container is presented as an array, it currently returns only one set of fulfillment specifications. Additional array members will be supported in future functionality.</span>
     fulfillment_start_instructions: Optional[list[FulfillmentStartInstruction]] = None
     # The date and time that the order was last modified. This timestamp is in <a href="https://www.iso.org/iso-8601-date-and-time-format.html" title="https://www.iso.org " target="_blank">ISO&nbsp;8601</a> format, which uses the 24-hour Universal Coordinated Time (UTC) clock. <br><br><strong>Format:</strong> <code>[YYYY]-[MM]-[DD]T[hh]:[mm]:[ss].[sss]Z</code> <br><strong>Example:</strong> <code>2015-08-04T19:09:02.768Z</code>
-    last_modified_date: Optional[str] = None
+    last_modified_date: Optional[datetime.datetime] = None
     # This array contains the details for all line items that comprise the order.
     line_items: Optional[list[LineItem]] = None
     # The degree to which fulfillment of the order is complete. See the <strong>OrderFulfillmentStatus</strong> type definition for more information about each possible fulfillment state.
@@ -119,11 +120,11 @@ class Order(AdditionalDataHolder, Parsable):
             "buyer": lambda n : setattr(self, 'buyer', n.get_object_value(Buyer)),
             "buyerCheckoutNotes": lambda n : setattr(self, 'buyer_checkout_notes', n.get_str_value()),
             "cancelStatus": lambda n : setattr(self, 'cancel_status', n.get_object_value(CancelStatus)),
-            "creationDate": lambda n : setattr(self, 'creation_date', n.get_str_value()),
+            "creationDate": lambda n : setattr(self, 'creation_date', n.get_datetime_value()),
             "ebayCollectAndRemitTax": lambda n : setattr(self, 'ebay_collect_and_remit_tax', n.get_bool_value()),
             "fulfillmentHrefs": lambda n : setattr(self, 'fulfillment_hrefs', n.get_collection_of_primitive_values(str)),
             "fulfillmentStartInstructions": lambda n : setattr(self, 'fulfillment_start_instructions', n.get_collection_of_object_values(FulfillmentStartInstruction)),
-            "lastModifiedDate": lambda n : setattr(self, 'last_modified_date', n.get_str_value()),
+            "lastModifiedDate": lambda n : setattr(self, 'last_modified_date', n.get_datetime_value()),
             "lineItems": lambda n : setattr(self, 'line_items', n.get_collection_of_object_values(LineItem)),
             "orderFulfillmentStatus": lambda n : setattr(self, 'order_fulfillment_status', n.get_enum_value(OrderFulfillmentStatus)),
             "orderId": lambda n : setattr(self, 'order_id', n.get_str_value()),
@@ -149,11 +150,11 @@ class Order(AdditionalDataHolder, Parsable):
         writer.write_object_value("buyer", self.buyer)
         writer.write_str_value("buyerCheckoutNotes", self.buyer_checkout_notes)
         writer.write_object_value("cancelStatus", self.cancel_status)
-        writer.write_str_value("creationDate", self.creation_date)
+        writer.write_datetime_value("creationDate", self.creation_date)
         writer.write_bool_value("ebayCollectAndRemitTax", self.ebay_collect_and_remit_tax)
         writer.write_collection_of_primitive_values("fulfillmentHrefs", self.fulfillment_hrefs)
         writer.write_collection_of_object_values("fulfillmentStartInstructions", self.fulfillment_start_instructions)
-        writer.write_str_value("lastModifiedDate", self.last_modified_date)
+        writer.write_datetime_value("lastModifiedDate", self.last_modified_date)
         writer.write_collection_of_object_values("lineItems", self.line_items)
         writer.write_enum_value("orderFulfillmentStatus", self.order_fulfillment_status)
         writer.write_str_value("orderId", self.order_id)

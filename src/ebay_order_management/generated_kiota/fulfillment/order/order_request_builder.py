@@ -28,7 +28,9 @@ from typing import Any, Optional, TYPE_CHECKING, Union
 from warnings import warn
 
 if TYPE_CHECKING:
+    from ..models.error_response import ErrorResponse
     from ..models.order_search_paged_collection import OrderSearchPagedCollection
+    from .get_field_groups_query_parameter_type import GetFieldGroupsQueryParameterType
     from .item.order_item_request_builder import OrderItemRequestBuilder
 
 class OrderRequestBuilder(BaseRequestBuilder):
@@ -67,11 +69,17 @@ class OrderRequestBuilder(BaseRequestBuilder):
         request_info = self.to_get_request_information(
             request_configuration
         )
+        from ..models.error_response import ErrorResponse
+
+        error_mapping: dict[str, type[ParsableFactory]] = {
+            "400": ErrorResponse,
+            "500": ErrorResponse,
+        }
         if not self.request_adapter:
             raise Exception("Http core is null") 
         from ..models.order_search_paged_collection import OrderSearchPagedCollection
 
-        return await self.request_adapter.send_async(request_info, OrderSearchPagedCollection, None)
+        return await self.request_adapter.send_async(request_info, OrderSearchPagedCollection, error_mapping)
     
     def to_get_request_information(self,request_configuration: Optional[RequestConfiguration[OrderRequestBuilderGetQueryParameters]] = None) -> RequestInformation:
         """
@@ -120,7 +128,7 @@ class OrderRequestBuilder(BaseRequestBuilder):
             return original_name
         
         # This parameter lets you control what is returned in the response.<br><br><span class="tablenote"><strong>Note:</strong> The only presently supported value is <code>TAX_BREAKDOWN</code>. This field group adds addition fields to the response that return a breakdown of taxes and fees.</span>
-        field_groups: Optional[str] = None
+        field_groups: Optional[GetFieldGroupsQueryParameterType] = None
 
         # One or more comma-separated criteria for narrowing down the collection of orders returned by this call. These criteria correspond to specific fields in the response payload. Multiple filter criteria combine to further restrict the results. <br><br><span class="tablenote"><strong>Note:</strong> <a href="/develop/api/sell/fulfillment_api#sell-fulfillment_api-order-getorders" target="_blank">getOrders</a> can return orders up to two years old. Do not set the <code>creationdate</code> filter to a date beyond two years in the past.</span><br><span class="tablenote"><strong>Note:</strong> If the <strong>orderIds</strong> parameter is included in the request, the <strong>filter</strong> parameter will be ignored.</span><br>The available criteria are as follows: <dl> <dt><code><strong>creationdate</strong></code></dt> <dd>The time period during which qualifying orders were created (the <strong>orders.creationDate</strong> field). In the URI, this is expressed as a starting timestamp, with or without an ending timestamp (in brackets). The timestamps are in <a href="https://www.iso.org/iso-8601-date-and-time-format.html " title="https://www.iso.org " target="_blank">ISO&nbsp;8601</a> format, which uses the 24-hour Universal Coordinated Time (UTC) clock.For example: <ul> <li><code>creationdate:[2016-02-21T08:25:43.511Z..]</code> identifies orders created on or after the given timestamp.</li> <li><code>creationdate:[2016-02-21T08:25:43.511Z..2016-04-21T08:25:43.511Z]</code> identifies orders created between the given timestamps, inclusive.</li> </ul> </dd> <dt><code><strong>lastmodifieddate</strong></code></dt> <dd>The time period during which qualifying orders were last modified (the <strong>orders.modifiedDate</strong> field).  In the URI, this is expressed as a starting timestamp, with or without an ending timestamp (in brackets). The timestamps are in <a href="https://www.iso.org/iso-8601-date-and-time-format.html " title="https://www.iso.org " target="_blank">ISO&nbsp;8601</a> format, which uses the 24-hour Universal Coordinated Time (UTC) clock.For example: <ul> <li><code>lastmodifieddate:[2016-05-15T08:25:43.511Z..]</code> identifies orders modified on or after the given timestamp.</li> <li><code>lastmodifieddate:[2016-05-15T08:25:43.511Z..2016-05-31T08:25:43.511Z]</code> identifies orders modified between the given timestamps, inclusive.</li> </ul> <span class="tablenote"><strong>Note:</strong> If <strong>creationdate</strong> and <strong>lastmodifieddate</strong> are both included, only <strong>creationdate</strong> is used.</span> <br></dd> <dt><code><strong>orderfulfillmentstatus</strong></code></dt> <dd>The degree to which qualifying orders have been shipped (the <strong>orders.orderFulfillmentStatus</strong> field). In the URI, this is expressed as one of the following value combinations: <ul> <li><code>orderfulfillmentstatus:{NOT_STARTED|IN_PROGRESS}</code> specifies orders for which no shipping fulfillments have been started, plus orders for which at least one shipping fulfillment has been started but not completed.</li> <li><code>orderfulfillmentstatus:{FULFILLED|IN_PROGRESS}</code> specifies orders for which all shipping fulfillments have been completed, plus orders for which at least one shipping fulfillment has been started but not completed.</li> </ul> <span class="tablenote"><strong>Note:</strong> The values <code>NOT_STARTED</code>, <code>IN_PROGRESS</code>, and <code>FULFILLED</code> can be used in various combinations, but only the combinations shown here are currently supported.</span> </dd> </dl> Here is an example of a <strong>getOrders</strong> call using all of these filters: <br> <pre>GET https://api.ebay.com/sell/v1/order?<br>filter=<strong>creationdate</strong>:%5B2016-03-21T08:25:43.511Z..2016-04-21T08:25:43.511Z%5D,<br><strong>lastmodifieddate</strong>:%5B2016-05-15T08:25:43.511Z..%5D,<br><strong>orderfulfillmentstatus</strong>:%7BNOT_STARTED%7CIN_PROGRESS%7D</pre> <span class="tablenote"><strong>Note:</strong> This call requires that certain special characters in the URI query string be percent-encoded: <br> &nbsp;&nbsp;&nbsp;&nbsp;<code>[</code> = <code>%5B</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<code>]</code> = <code>%5D</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<code>{</code> = <code>%7B</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<code>|</code> = <code>%7C</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<code>}</code> = <code>%7D</code> <br> This query filter example uses these codes.</span>
         filter: Optional[str] = None

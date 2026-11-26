@@ -28,8 +28,10 @@ from typing import Any, Optional, TYPE_CHECKING, Union
 from warnings import warn
 
 if TYPE_CHECKING:
+    from ....models.error_response import ErrorResponse
     from ....models.shipping_fulfillment_details import ShippingFulfillmentDetails
     from ....models.shipping_fulfillment_paged_collection import ShippingFulfillmentPagedCollection
+    from .create_additional.create_additional_request_builder import Create_additionalRequestBuilder
     from .item.with_fulfillment_item_request_builder import WithFulfillmentItemRequestBuilder
     from .shipping_fulfillment_post_response import Shipping_fulfillmentPostResponse
 
@@ -69,15 +71,21 @@ class Shipping_fulfillmentRequestBuilder(BaseRequestBuilder):
         request_info = self.to_get_request_information(
             request_configuration
         )
+        from ....models.error_response import ErrorResponse
+
+        error_mapping: dict[str, type[ParsableFactory]] = {
+            "400": ErrorResponse,
+            "500": ErrorResponse,
+        }
         if not self.request_adapter:
             raise Exception("Http core is null") 
         from ....models.shipping_fulfillment_paged_collection import ShippingFulfillmentPagedCollection
 
-        return await self.request_adapter.send_async(request_info, ShippingFulfillmentPagedCollection, None)
+        return await self.request_adapter.send_async(request_info, ShippingFulfillmentPagedCollection, error_mapping)
     
     async def post(self,body: ShippingFulfillmentDetails, request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> Optional[Shipping_fulfillmentPostResponse]:
         """
-        When you group an order's line items into one or more packages, each package requires a corresponding plan for handling, addressing, and shipping; this is <i>shipping fulfillment</i>. For each package, execute this call once to generate the shipping fulfillment associated with that package. <br><br> <span class="tablenote"><strong>Note:</strong> A single line item in an order can consist of multiple units of a purchased item, and one unit can consist of multiple parts or components. Although these components might be provided by the manufacturer in separate packaging, the seller must include all components of a given line item in the same package.</span><br>Before using this call for a given package, you must determine which line items are in the package. If the package has been shipped, you should provide the date of shipment in the request. If not provided, it will default to the current date and time.<br><br>This method can also be used to provide proof of delivery for contested payment disputes. To do so, use this method to create a shipping fulfillment and provide shipment tracking information for all line items involved in the dispute. EBay will then pick up this information for the dispute directly.
+        This method is used by sellers to create a shipping fulfillment for an order.<p>When you group an order's line items into one or more packages, each package requires a corresponding plan for handling, addressing, and shipping; this is shipping fulfillment. For each package, execute this call once to generate the shipping fulfillment associated with that package.</p><p>Use this method when an order is shipped in a single package, or to create multiple packages for the same order, as long as each package contains different line items from that order. Each call creates one shipping fulfillment for the specified order line items and associates that package with its tracking information.</p><p>Before using this method, determine which line items are included in the package. If the package has already shipped, you should provide the date of shipment in the request. If no shipment date is provided, the current date and time is used.</p><p>If the same line item under an order must be shipped across multiple packages, use the <b>createAdditionalShippingFulfillment</b> method for the additional package shipments. That method is intended primarily to support that use case.</p><p>This method can also be used to provide proof of delivery for contested payment disputes. To do so, create a shipping fulfillment and provide shipment tracking information for all line items involved in the dispute. eBay will then pick up this information for the dispute directly.</p>
         param body: fulfillment payload
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: Optional[Shipping_fulfillmentPostResponse]
@@ -87,11 +95,18 @@ class Shipping_fulfillmentRequestBuilder(BaseRequestBuilder):
         request_info = self.to_post_request_information(
             body, request_configuration
         )
+        from ....models.error_response import ErrorResponse
+
+        error_mapping: dict[str, type[ParsableFactory]] = {
+            "400": ErrorResponse,
+            "409": ErrorResponse,
+            "500": ErrorResponse,
+        }
         if not self.request_adapter:
             raise Exception("Http core is null") 
         from .shipping_fulfillment_post_response import Shipping_fulfillmentPostResponse
 
-        return await self.request_adapter.send_async(request_info, Shipping_fulfillmentPostResponse, None)
+        return await self.request_adapter.send_async(request_info, Shipping_fulfillmentPostResponse, error_mapping)
     
     def to_get_request_information(self,request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> RequestInformation:
         """
@@ -106,7 +121,7 @@ class Shipping_fulfillmentRequestBuilder(BaseRequestBuilder):
     
     def to_post_request_information(self,body: ShippingFulfillmentDetails, request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> RequestInformation:
         """
-        When you group an order's line items into one or more packages, each package requires a corresponding plan for handling, addressing, and shipping; this is <i>shipping fulfillment</i>. For each package, execute this call once to generate the shipping fulfillment associated with that package. <br><br> <span class="tablenote"><strong>Note:</strong> A single line item in an order can consist of multiple units of a purchased item, and one unit can consist of multiple parts or components. Although these components might be provided by the manufacturer in separate packaging, the seller must include all components of a given line item in the same package.</span><br>Before using this call for a given package, you must determine which line items are in the package. If the package has been shipped, you should provide the date of shipment in the request. If not provided, it will default to the current date and time.<br><br>This method can also be used to provide proof of delivery for contested payment disputes. To do so, use this method to create a shipping fulfillment and provide shipment tracking information for all line items involved in the dispute. EBay will then pick up this information for the dispute directly.
+        This method is used by sellers to create a shipping fulfillment for an order.<p>When you group an order's line items into one or more packages, each package requires a corresponding plan for handling, addressing, and shipping; this is shipping fulfillment. For each package, execute this call once to generate the shipping fulfillment associated with that package.</p><p>Use this method when an order is shipped in a single package, or to create multiple packages for the same order, as long as each package contains different line items from that order. Each call creates one shipping fulfillment for the specified order line items and associates that package with its tracking information.</p><p>Before using this method, determine which line items are included in the package. If the package has already shipped, you should provide the date of shipment in the request. If no shipment date is provided, the current date and time is used.</p><p>If the same line item under an order must be shipped across multiple packages, use the <b>createAdditionalShippingFulfillment</b> method for the additional package shipments. That method is intended primarily to support that use case.</p><p>This method can also be used to provide proof of delivery for contested payment disputes. To do so, create a shipping fulfillment and provide shipment tracking information for all line items involved in the dispute. eBay will then pick up this information for the dispute directly.</p>
         param body: fulfillment payload
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: RequestInformation
@@ -128,6 +143,15 @@ class Shipping_fulfillmentRequestBuilder(BaseRequestBuilder):
         if raw_url is None:
             raise TypeError("raw_url cannot be null.")
         return Shipping_fulfillmentRequestBuilder(self.request_adapter, raw_url)
+    
+    @property
+    def create_additional(self) -> Create_additionalRequestBuilder:
+        """
+        The create_additional property
+        """
+        from .create_additional.create_additional_request_builder import Create_additionalRequestBuilder
+
+        return Create_additionalRequestBuilder(self.request_adapter, self.path_parameters)
     
     @dataclass
     class Shipping_fulfillmentRequestBuilderGetRequestConfiguration(RequestConfiguration[QueryParameters]):

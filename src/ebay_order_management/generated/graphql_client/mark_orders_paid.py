@@ -91,6 +91,7 @@ class MarkOrdersPaidMarkOrdersPaidMarkOrdersPaidPartialFailureMarkPaidOrdersLogi
     typename__: Literal[
         "DigitalDeliveryStep",
         "LogisticsStep",
+        "PackageDropOffStep",
         "PickupStep",
         "ServiceStep",
         "ShippingStep",
@@ -230,6 +231,7 @@ class MarkOrdersPaidMarkOrdersPaidMarkOrdersPaidSuccessMarkPaidOrdersLogisticsFu
     typename__: Literal[
         "DigitalDeliveryStep",
         "LogisticsStep",
+        "PackageDropOffStep",
         "PickupStep",
         "ServiceStep",
         "ShippingStep",
