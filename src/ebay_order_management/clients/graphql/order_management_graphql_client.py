@@ -195,7 +195,7 @@ class OrderManagementGraphQLClient:
     ) -> AppendSellerReturnResponseRule:
         return await self._run(
             lambda headers: self._client.append_seller_return_response_rule(
-                input,
+                input=input,
                 headers=headers,
             ),
             access_token=access_token,
@@ -210,7 +210,7 @@ class OrderManagementGraphQLClient:
     ) -> AppendSellerReturnToAddressRule:
         return await self._run(
             lambda headers: self._client.append_seller_return_to_address_rule(
-                input,
+                input=input,
                 headers=headers,
             ),
             access_token=access_token,
@@ -225,7 +225,7 @@ class OrderManagementGraphQLClient:
     ) -> ApproveContractCancellation:
         return await self._run(
             lambda headers: self._client.approve_contract_cancellation(
-                input,
+                input=input,
                 headers=headers,
             ),
             access_token=access_token,
@@ -240,7 +240,7 @@ class OrderManagementGraphQLClient:
     ) -> ApproveReturn:
         return await self._run(
             lambda headers: self._client.approve_return(
-                input,
+                input=input,
                 headers=headers,
             ),
             access_token=access_token,
@@ -255,7 +255,7 @@ class OrderManagementGraphQLClient:
     ) -> AttachReturnShipmentLabel:
         return await self._run(
             lambda headers: self._client.attach_return_shipment_label(
-                input,
+                input=input,
                 headers=headers,
             ),
             access_token=access_token,
@@ -270,7 +270,7 @@ class OrderManagementGraphQLClient:
     ) -> BulkUpdateItemCommitmentTags:
         return await self._run(
             lambda headers: self._client.bulk_update_item_commitment_tags(
-                input,
+                input=input,
                 headers=headers,
             ),
             access_token=access_token,
@@ -285,7 +285,7 @@ class OrderManagementGraphQLClient:
     ) -> BulkUpdateOrderTags:
         return await self._run(
             lambda headers: self._client.bulk_update_order_tags(
-                input,
+                input=input,
                 headers=headers,
             ),
             access_token=access_token,
@@ -300,7 +300,7 @@ class OrderManagementGraphQLClient:
     ) -> BulkUpdatePurchaseQuotes:
         return await self._run(
             lambda headers: self._client.bulk_update_purchase_quotes(
-                input,
+                input=input,
                 headers=headers,
             ),
             access_token=access_token,
@@ -315,7 +315,7 @@ class OrderManagementGraphQLClient:
     ) -> CommitToPurchase:
         return await self._run(
             lambda headers: self._client.commit_to_purchase(
-                input,
+                input=input,
                 headers=headers,
             ),
             access_token=access_token,
@@ -330,7 +330,7 @@ class OrderManagementGraphQLClient:
     ) -> ContractCancellation:
         return await self._run(
             lambda headers: self._client.contract_cancellation(
-                input,
+                input=input,
                 headers=headers,
             ),
             access_token=access_token,
@@ -345,7 +345,7 @@ class OrderManagementGraphQLClient:
     ) -> CreateItemCommitmentCancellation:
         return await self._run(
             lambda headers: self._client.create_item_commitment_cancellation(
-                input,
+                input=input,
                 headers=headers,
             ),
             access_token=access_token,
@@ -360,7 +360,7 @@ class OrderManagementGraphQLClient:
     ) -> CreateOrderCancellation:
         return await self._run(
             lambda headers: self._client.create_order_cancellation(
-                input,
+                input=input,
                 headers=headers,
             ),
             access_token=access_token,
@@ -375,7 +375,7 @@ class OrderManagementGraphQLClient:
     ) -> CreatePurchaseQuote:
         return await self._run(
             lambda headers: self._client.create_purchase_quote(
-                input,
+                input=input,
                 headers=headers,
             ),
             access_token=access_token,
@@ -390,7 +390,7 @@ class OrderManagementGraphQLClient:
     ) -> CreatePurchaseQuoteCancellation:
         return await self._run(
             lambda headers: self._client.create_purchase_quote_cancellation(
-                input,
+                input=input,
                 headers=headers,
             ),
             access_token=access_token,
@@ -405,7 +405,7 @@ class OrderManagementGraphQLClient:
     ) -> DeclineContractCancellation:
         return await self._run(
             lambda headers: self._client.decline_contract_cancellation(
-                input,
+                input=input,
                 headers=headers,
             ),
             access_token=access_token,
@@ -420,7 +420,7 @@ class OrderManagementGraphQLClient:
     ) -> DeclineReturn:
         return await self._run(
             lambda headers: self._client.decline_return(
-                input,
+                input=input,
                 headers=headers,
             ),
             access_token=access_token,
@@ -435,7 +435,7 @@ class OrderManagementGraphQLClient:
     ) -> DeleteSellerReturnRule:
         return await self._run(
             lambda headers: self._client.delete_seller_return_rule(
-                input,
+                input=input,
                 headers=headers,
             ),
             access_token=access_token,
@@ -450,7 +450,7 @@ class OrderManagementGraphQLClient:
     ) -> ItemCommitments:
         return await self._run(
             lambda headers: self._client.item_commitments(
-                input,
+                input=input,
                 headers=headers,
             ),
             access_token=access_token,
@@ -465,7 +465,7 @@ class OrderManagementGraphQLClient:
     ) -> ItemCommitmentsByIds:
         return await self._run(
             lambda headers: self._client.item_commitments_by_ids(
-                input,
+                input=input,
                 headers=headers,
             ),
             access_token=access_token,
@@ -480,7 +480,7 @@ class OrderManagementGraphQLClient:
     ) -> MarkItemCommitmentsPaid:
         return await self._run(
             lambda headers: self._client.mark_item_commitments_paid(
-                input,
+                input=input,
                 headers=headers,
             ),
             access_token=access_token,
@@ -495,7 +495,7 @@ class OrderManagementGraphQLClient:
     ) -> MarkOrdersPaid:
         return await self._run(
             lambda headers: self._client.mark_orders_paid(
-                input,
+                input=input,
                 headers=headers,
             ),
             access_token=access_token,
@@ -510,7 +510,7 @@ class OrderManagementGraphQLClient:
     ) -> OrderInquiry:
         return await self._run(
             lambda headers: self._client.order_inquiry(
-                input,
+                input=input,
                 headers=headers,
             ),
             access_token=access_token,
@@ -525,7 +525,7 @@ class OrderManagementGraphQLClient:
     ) -> OrderLineItemsByIds:
         return await self._run(
             lambda headers: self._client.order_line_items_by_ids(
-                input,
+                input=input,
                 headers=headers,
             ),
             access_token=access_token,
@@ -541,8 +541,8 @@ class OrderManagementGraphQLClient:
     ) -> OrderReturn:
         return await self._run(
             lambda headers: self._client.order_return(
-                input,
-                scenario,
+                input=input,
+                scenario=scenario,
                 headers=headers,
             ),
             access_token=access_token,
@@ -557,7 +557,7 @@ class OrderManagementGraphQLClient:
     ) -> Orders:
         return await self._run(
             lambda headers: self._client.orders(
-                input,
+                input=input,
                 headers=headers,
             ),
             access_token=access_token,
@@ -572,7 +572,7 @@ class OrderManagementGraphQLClient:
     ) -> OrdersByIds:
         return await self._run(
             lambda headers: self._client.orders_by_ids(
-                input,
+                input=input,
                 headers=headers,
             ),
             access_token=access_token,
@@ -587,7 +587,7 @@ class OrderManagementGraphQLClient:
     ) -> ProcessOrderInquiryRefund:
         return await self._run(
             lambda headers: self._client.process_order_inquiry_refund(
-                input,
+                input=input,
                 headers=headers,
             ),
             access_token=access_token,
@@ -602,7 +602,7 @@ class OrderManagementGraphQLClient:
     ) -> ProcessReturnRefund:
         return await self._run(
             lambda headers: self._client.process_return_refund(
-                input,
+                input=input,
                 headers=headers,
             ),
             access_token=access_token,
@@ -618,8 +618,8 @@ class OrderManagementGraphQLClient:
     ) -> ProposeKeepItemWithPartialRefund:
         return await self._run(
             lambda headers: self._client.propose_keep_item_with_partial_refund(
-                input,
-                scenario,
+                input=input,
+                scenario=scenario,
                 headers=headers,
             ),
             access_token=access_token,
@@ -634,7 +634,7 @@ class OrderManagementGraphQLClient:
     ) -> ProvideRmaNumber:
         return await self._run(
             lambda headers: self._client.provide_rma_number(
-                input,
+                input=input,
                 headers=headers,
             ),
             access_token=access_token,
@@ -649,7 +649,7 @@ class OrderManagementGraphQLClient:
     ) -> ProvideShipmentInfoForItemNotReceivedInquiry:
         return await self._run(
             lambda headers: self._client.provide_shipment_info_for_item_not_received_inquiry(
-                input,
+                input=input,
                 headers=headers,
             ),
             access_token=access_token,
@@ -664,7 +664,7 @@ class OrderManagementGraphQLClient:
     ) -> PurchaseQuoteLineItemsByIds:
         return await self._run(
             lambda headers: self._client.purchase_quote_line_items_by_ids(
-                input,
+                input=input,
                 headers=headers,
             ),
             access_token=access_token,
@@ -679,7 +679,7 @@ class OrderManagementGraphQLClient:
     ) -> PurchaseQuotes:
         return await self._run(
             lambda headers: self._client.purchase_quotes(
-                input,
+                input=input,
                 headers=headers,
             ),
             access_token=access_token,
@@ -694,7 +694,7 @@ class OrderManagementGraphQLClient:
     ) -> PurchaseQuotesByIds:
         return await self._run(
             lambda headers: self._client.purchase_quotes_by_ids(
-                input,
+                input=input,
                 headers=headers,
             ),
             access_token=access_token,
@@ -709,7 +709,7 @@ class OrderManagementGraphQLClient:
     ) -> RecordReturnLabelSentOffline:
         return await self._run(
             lambda headers: self._client.record_return_label_sent_offline(
-                input,
+                input=input,
                 headers=headers,
             ),
             access_token=access_token,
@@ -724,7 +724,7 @@ class OrderManagementGraphQLClient:
     ) -> RecordReturnReceived:
         return await self._run(
             lambda headers: self._client.record_return_received(
-                input,
+                input=input,
                 headers=headers,
             ),
             access_token=access_token,
@@ -739,7 +739,7 @@ class OrderManagementGraphQLClient:
     ) -> RequestPurchaseQuote:
         return await self._run(
             lambda headers: self._client.request_purchase_quote(
-                input,
+                input=input,
                 headers=headers,
             ),
             access_token=access_token,
@@ -754,7 +754,7 @@ class OrderManagementGraphQLClient:
     ) -> SellerContractCancellations:
         return await self._run(
             lambda headers: self._client.seller_contract_cancellations(
-                input,
+                input=input,
                 headers=headers,
             ),
             access_token=access_token,
@@ -769,7 +769,7 @@ class OrderManagementGraphQLClient:
     ) -> SellerOrderInquiries:
         return await self._run(
             lambda headers: self._client.seller_order_inquiries(
-                input,
+                input=input,
                 headers=headers,
             ),
             access_token=access_token,
@@ -785,8 +785,8 @@ class OrderManagementGraphQLClient:
     ) -> SellerOrderReturns:
         return await self._run(
             lambda headers: self._client.seller_order_returns(
-                input,
-                scenario,
+                input=input,
+                scenario=scenario,
                 headers=headers,
             ),
             access_token=access_token,
@@ -801,7 +801,7 @@ class OrderManagementGraphQLClient:
     ) -> SellerReturnPreference:
         return await self._run(
             lambda headers: self._client.seller_return_preference(
-                input,
+                input=input,
                 headers=headers,
             ),
             access_token=access_token,
@@ -816,7 +816,7 @@ class OrderManagementGraphQLClient:
     ) -> SendOrderInquiryMessage:
         return await self._run(
             lambda headers: self._client.send_order_inquiry_message(
-                input,
+                input=input,
                 headers=headers,
             ),
             access_token=access_token,
@@ -831,7 +831,7 @@ class OrderManagementGraphQLClient:
     ) -> SendReturnMessage:
         return await self._run(
             lambda headers: self._client.send_return_message(
-                input,
+                input=input,
                 headers=headers,
             ),
             access_token=access_token,
@@ -846,7 +846,7 @@ class OrderManagementGraphQLClient:
     ) -> SubmitOrderInquiryReferral:
         return await self._run(
             lambda headers: self._client.submit_order_inquiry_referral(
-                input,
+                input=input,
                 headers=headers,
             ),
             access_token=access_token,
@@ -861,7 +861,7 @@ class OrderManagementGraphQLClient:
     ) -> SubmitReturnReferral:
         return await self._run(
             lambda headers: self._client.submit_return_referral(
-                input,
+                input=input,
                 headers=headers,
             ),
             access_token=access_token,
@@ -876,7 +876,7 @@ class OrderManagementGraphQLClient:
     ) -> UpdateSellerReturnResponseRuleCondition:
         return await self._run(
             lambda headers: self._client.update_seller_return_response_rule_condition(
-                input,
+                input=input,
                 headers=headers,
             ),
             access_token=access_token,
@@ -891,7 +891,7 @@ class OrderManagementGraphQLClient:
     ) -> UpdateSellerReturnResponseRulesPriorities:
         return await self._run(
             lambda headers: self._client.update_seller_return_response_rules_priorities(
-                input,
+                input=input,
                 headers=headers,
             ),
             access_token=access_token,
@@ -906,7 +906,7 @@ class OrderManagementGraphQLClient:
     ) -> UpdateSellerReturnRuleStatus:
         return await self._run(
             lambda headers: self._client.update_seller_return_rule_status(
-                input,
+                input=input,
                 headers=headers,
             ),
             access_token=access_token,
@@ -921,7 +921,7 @@ class OrderManagementGraphQLClient:
     ) -> UpdateSellerReturnToAddressRuleCondition:
         return await self._run(
             lambda headers: self._client.update_seller_return_to_address_rule_condition(
-                input,
+                input=input,
                 headers=headers,
             ),
             access_token=access_token,
@@ -936,7 +936,7 @@ class OrderManagementGraphQLClient:
     ) -> UpdateSellerReturnToAddressRulesPriorities:
         return await self._run(
             lambda headers: self._client.update_seller_return_to_address_rules_priorities(
-                input,
+                input=input,
                 headers=headers,
             ),
             access_token=access_token,
@@ -951,7 +951,7 @@ class OrderManagementGraphQLClient:
     ) -> UpdateSellerRmaPreference:
         return await self._run(
             lambda headers: self._client.update_seller_rma_preference(
-                input,
+                input=input,
                 headers=headers,
             ),
             access_token=access_token,
