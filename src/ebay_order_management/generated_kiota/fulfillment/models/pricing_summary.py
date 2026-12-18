@@ -37,7 +37,7 @@ class PricingSummary(AdditionalDataHolder, Parsable):
     delivery_discount: Optional[Amount] = None
     # This container shows the total amount of any special fees applied to the order, such as a tire recycling fee or an electronic waste fee. <br><br>This container is returned if special fees are being applied to the order and if the <strong>fieldGroups</strong> is set to <code>TAX_BREAKDOWN</code>.
     fee: Optional[Amount] = None
-    # This container shows the total amount of all item price discounts (including promotions) that apply to the order and reduce its cost to the buyer. This should be a negative real number. <br><br>This container is only returned if special discounts are being applied to the order.
+    # This container shows the total amount of all item price discounts that apply to the order and reduce its cost to the buyer. This should be a negative real number. <br><br>This container is only returned if special discounts are being applied to the order.
     price_discount: Optional[Amount] = None
     # This container shows the cumulative costs of of all units of all line items in the order before any discount is applied.
     price_subtotal: Optional[Amount] = None

@@ -39,7 +39,7 @@ class Program(AdditionalDataHolder, Parsable):
     ebay_international_shipping: Optional[EbayInternationalShipping] = None
     # This container is returned only if the order is an eBay shipping order. It consists of a field that indicates the provider of a shipping label for this order.
     ebay_shipping: Optional[EbayShipping] = None
-    # This field provides information about the eBay vault program that has been selected for an order. This is returned only for those items that are eligible for the eBay Vault Program.
+    # This field provides information about the PSA vault (formerly called eBay Vault) program that has been selected for an order. This is returned only for those items that are eligible for the PSA Vault Program.
     ebay_vault: Optional[EbayVaultProgram] = None
     # This field provides details about an order line item being handled by eBay fulfillment. It is only returned for paid orders being fulfilled by eBay or an eBay fulfillment partner.
     fulfillment_program: Optional[EbayFulfillmentProgram] = None

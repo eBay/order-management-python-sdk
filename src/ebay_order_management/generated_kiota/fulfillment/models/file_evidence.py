@@ -21,7 +21,7 @@ from typing import Any, Optional, TYPE_CHECKING, Union
 @dataclass
 class FileEvidence(AdditionalDataHolder, Parsable):
     """
-    This type is used to store the unique identifier of an evidence file. Evidence files are used by seller to contest a payment dispute.
+    This type is used to store the unique identifier of an evidence file. Evidence files are used by seller to contest or address a payment dispute.
     """
     # Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     additional_data: dict[str, Any] = field(default_factory=dict)

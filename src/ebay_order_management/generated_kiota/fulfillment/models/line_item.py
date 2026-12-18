@@ -48,7 +48,7 @@ class LineItem(AdditionalDataHolder, Parsable):
     # Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     additional_data: dict[str, Any] = field(default_factory=dict)
 
-    # This array contains information about one or more sales promotions or discounts applied to the line item. It is always returned, but will be returned as an empty array if no special sales promotions or discounts apply to the order line item.
+    # This array contains information about one or more discounts applied to the line item. It is always returned, but will be returned as an empty array if no special discounts apply to the order line item.
     applied_promotions: Optional[list[AppliedPromotion]] = None
     # This container is returned only if the line item is associated with a combine-shipping group. It contains details about the combine-shipping window for the line item.
     combine_shipping: Optional[CombineShipping] = None
@@ -56,7 +56,7 @@ class LineItem(AdditionalDataHolder, Parsable):
     compatibility_properties: Optional[list[Property_]] = None
     # This container consists of a breakdown of all costs associated with the fulfillment of the line item.
     delivery_cost: Optional[DeliveryCost] = None
-    # The cost of the line item after applying any discounts. This container is only returned if the order line item was discounted through a promotion.
+    # The cost of the line item after applying any discounts. This container is only returned if the order line item was discounted.
     discounted_line_item_cost: Optional[Amount] = None
     # This container will be returned if the order line item is subject to a 'Collect and Remit' tax that eBay will collect and remit to the proper taxing authority on the buyer's behalf.<br><br>'Collect and Remit' tax includes:<ul><li>US state-mandated sales tax</li><li>Federal and Provincial Sales Tax in Canada</li><li>'Goods and Services' tax in Canada, Australia, New Zealand, and Jersey</li><li>VAT collected for the UK, EU countries, Kazakhstan, and Belarus</li><li>Sales & Service Tax (SST) in Malaysia</li></ul>The amount of this tax is shown in the <strong>amount</strong> field, and the type of tax is shown in the <strong>taxType</strong> field.<br><br>EBay will display the tax type and amount during checkout in accordance with the buyer's address, and handle collection and remittance of the tax without requiring the seller to take any action.
     ebay_collect_and_remit_taxes: Optional[list[EbayCollectAndRemitTax]] = None
@@ -74,17 +74,17 @@ class LineItem(AdditionalDataHolder, Parsable):
     legacy_variation_id: Optional[str] = None
     # The selling price of the line item before applying any discounts. The value of this field is calculated by multiplying the single unit price by the number of units purchased (value of the <strong>quantity</strong> field).
     line_item_cost: Optional[Amount] = None
-    # This container consists of information related to shipping dates and expectations, including the 'ship-by date' and expected delivery windows that are based on the seller's stated handling time and the shipping service option that will be used. These fields provide guidance on making sure expected delivery dates are made, whether the order is an <em>eBay Guaranteed Delivery</em> order or a non-guaranteed delivery order.
+    # This container consists of information related to shipping dates and expectations, including the 'ship-by date' and expected delivery windows that are based on the seller's stated handling time and the shipping service option that will be used. These fields provide guidance on making sure expected delivery dates are made.
     line_item_fulfillment_instructions: Optional[LineItemFulfillmentInstructions] = None
     # This enumeration value indicates the current fulfillment status of the line item.
     line_item_fulfillment_status: Optional[LineItemFulfillmentStatusEnum] = None
-    # This is the unique identifier of an eBay order line item. This field is created as soon as there is a commitment to buy from the seller.
+    # This is the unique identifier of an eBay order line item.
     line_item_id: Optional[str] = None
     # An array of one or more line items related to the corresponding order, but not a part of that order. Details include the order ID, line item ID and title of the linked line item, the seller of that item, item specifics, estimated delivery times, and shipment tracking (if available).
     linked_order_line_items: Optional[list[LinkedOrderLineItem]] = None
     # The unique identifier of the eBay marketplace where the line item was listed.
     listing_marketplace_id: Optional[MarketplaceIdEnum] = None
-    # Contains information about the eBay programs, if any, under which the line item was listed.
+    # This container is returned to indicate one or more of the following three things: the line item is eligible for buyer protection, the line item resulted from an accepted Best Offer, and/or the line item was purchased via a clickable ad link.
     properties: Optional[LineItemProperties] = None
     # The unique identifier of the eBay marketplace where the line item was listed. Often, the <strong>listingMarketplaceId</strong> and the <strong>purchaseMarketplaceId</strong> identifier are the same, but there are occasions when an item will surface on multiple eBay marketplaces.
     purchase_marketplace_id: Optional[MarketplaceIdEnum] = None
@@ -94,17 +94,17 @@ class LineItem(AdditionalDataHolder, Parsable):
     quantity: Optional[int] = None
     # This array is always returned, but it is returned as an empty array unless the seller has submitted a partial or full refund to the buyer for the order. If a refund has occurred, the refund amount and refund date will be shown for each refund.
     refunds: Optional[list[LineItemRefund]] = None
-    # Seller-defined Stock-Keeping Unit (SKU). This inventory identifier must be unique within the seller's eBay inventory. SKUs are optional when listing in the legacy Trading API system, but SKUs are required when listing items through the Inventory API model.
+    # The seller-defined Stock-Keeping Unit (SKU). SKUs are required for all multiple-SKU listings, but are optional for single-SKU listings created through the <strong>GQL Listing API</strong> or <strong>Trading API</strong>. The <strong>Inventory API</strong> requires SKUs for single and multiple-SKU listings.
     sku: Optional[str] = None
-    # The eBay listing type of the line item. The most common listing types are <code>AUCTION</code> and <code>FIXED_PRICE</code>.
+    # The listing type used to sell the line item. The most common listing types are <code>AUCTION</code> and <code>FIXED_PRICE</code>.
     sold_format: Optional[SoldFormatEnum] = None
-    # Contains a list of taxes applied to the line item, if any. This array is always returned, but will be returned as empty if no taxes are applicable to the line item.
+    # This array contains a list of taxes applied to the line item, if any. This array is always returned, but will be returned as empty if no taxes are applicable to the line item.
     taxes: Optional[list[Tax]] = None
-    # The title of the listing.<br><br><span class="tablenote"><strong>Note:</strong> The Item ID value for the listing will be returned in this field instead of the actual title if this particular listing is on-hold due to an eBay policy violation.</span>
+    # The title of the listing that the line item belongs to.<br><br><span class="tablenote"><strong>Note:</strong> The Item ID value for the listing will be returned in this field instead of the actual title if this particular listing is on-hold due to an eBay policy violation.</span>
     title: Optional[str] = None
     # This is the total price that the buyer must pay for the line item after all costs (item cost, delivery cost, taxes) are added, minus any discounts and/or promotions.<br><br><span class="tablenote"><strong>Note:</strong> For orders that are subject to eBay 'Collect and Remit' tax, the 'Collect and Remit' tax amount for the order will be included in this <strong>total</strong> value only when the <strong>fieldGroups</strong> query parameter is set to <code>TAX_BREAKDOWN</code>. If the <strong>fieldGroups</strong> query parameter is not set to <code>TAX_BREAKDOWN</code>, 'Collect and Remit' will not be added into this <strong>total</strong> value.<br><br>To determine if 'Collect and Remit' taxes were added into this <strong>total</strong> value, the user can check for the corresponding <strong>lineItems.ebayCollectAndRemitTaxes</strong> and the <strong>lineItems.taxes</strong> containers in the response. If both of these containers appear for one or more line items in the response with the following <strong>taxType</strong> values, the 'Collect and Remit' tax amount that the buyer paid is in this amount:<ul><li><code>STATE_SALES_TAX</code>: US state-mandated sales tax</li><li><code>PROVINCE_SALES_TAX</code>: Provincial Sales Tax in Canada</li><li><code>GST</code>: 'Goods and Services' tax in Canada, Australia, and New Zealand</li><li><code>VAT</code>: VAT collected for UK and EU countries</li></ul></span>
     total: Optional[Amount] = None
-    # An array of aspect name-value pairs that identifies the specific variation of a multi-variation listing. This array can contain multiple name-value pairs, such as <code>color:blue</code> and <code>size:large</code>, and will only be returned for orders created from a multiple-variation listing.
+    # An array of aspect name-value pairs that identifies the specific variation of a multiple-variation listing. This array can contain multiple name-value pairs, such as <code>color:blue</code> and <code>size:large</code>, and will only be returned for orders created from a multiple-variation listing.
     variation_aspects: Optional[list[NameValuePair]] = None
     
     @staticmethod

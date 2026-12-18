@@ -20,7 +20,6 @@ from typing import Any, Optional, TYPE_CHECKING, Union
 
 if TYPE_CHECKING:
     from .extended_contact import ExtendedContact
-    from .external_id import ExternalId
     from .tax_address import TaxAddress
     from .tax_identifier import TaxIdentifier
 
@@ -34,9 +33,7 @@ class Buyer(AdditionalDataHolder, Parsable):
 
     # This container is the buyer's contact information that includes the buyer's name, email, phone number, and address.
     buyer_registration_address: Optional[ExtendedContact] = None
-    # The external identifiers associated with the buyer.
-    external_ids: Optional[list[ExternalId]] = None
-    # This container consists of address information that can be used by sellers for tax purpose.<br><br><span class="tablenote"><strong>Note:</strong> When using the eBay vault program, if an item is shipped to a vault, the tax address will be the vault address.</span>
+    # This container consists of address information that can be used by sellers for tax purpose.<br><br><span class="tablenote"><strong>Note:</strong> If an item is shipped to the PSA Vault, the tax address will be the address of the PSA Vault.</span>
     tax_address: Optional[TaxAddress] = None
     # This container consists of taxpayer identification information for buyers from Italy, Spain, or Guatemala. It is currently only returned for orders occurring on the eBay Italy or eBay Spain marketplaces.<br><br><span class="tablenote"><strong>Note:</strong> Currently, the <strong>taxIdentifier</strong> container is only returned in <a href="/develop/api/sell/fulfillment_api#sell-fulfillment_api-order-getorder" target="_blank">getOrder</a> and not in <a href="/develop/api/sell/fulfillment_api#sell-fulfillment_api-order-getorders" target="_blank">getOrders</a>. So, if a seller wants to view a buyer's tax information for a particular order returned in <strong>getOrders</strong>, that seller would need to use the <strong>orderId</strong> value for that particular order and then run a <strong>getOrder</strong> call against that order ID. </span>
     tax_identifier: Optional[TaxIdentifier] = None
@@ -60,18 +57,15 @@ class Buyer(AdditionalDataHolder, Parsable):
         Returns: dict[str, Callable[[ParseNode], None]]
         """
         from .extended_contact import ExtendedContact
-        from .external_id import ExternalId
         from .tax_address import TaxAddress
         from .tax_identifier import TaxIdentifier
 
         from .extended_contact import ExtendedContact
-        from .external_id import ExternalId
         from .tax_address import TaxAddress
         from .tax_identifier import TaxIdentifier
 
         fields: dict[str, Callable[[Any], None]] = {
             "buyerRegistrationAddress": lambda n : setattr(self, 'buyer_registration_address', n.get_object_value(ExtendedContact)),
-            "externalIds": lambda n : setattr(self, 'external_ids', n.get_collection_of_object_values(ExternalId)),
             "taxAddress": lambda n : setattr(self, 'tax_address', n.get_object_value(TaxAddress)),
             "taxIdentifier": lambda n : setattr(self, 'tax_identifier', n.get_object_value(TaxIdentifier)),
             "username": lambda n : setattr(self, 'username', n.get_str_value()),
@@ -87,7 +81,6 @@ class Buyer(AdditionalDataHolder, Parsable):
         if writer is None:
             raise TypeError("writer cannot be null.")
         writer.write_object_value("buyerRegistrationAddress", self.buyer_registration_address)
-        writer.write_collection_of_object_values("externalIds", self.external_ids)
         writer.write_object_value("taxAddress", self.tax_address)
         writer.write_object_value("taxIdentifier", self.tax_identifier)
         writer.write_str_value("username", self.username)

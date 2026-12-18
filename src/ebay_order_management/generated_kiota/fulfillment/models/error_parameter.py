@@ -21,14 +21,14 @@ from typing import Any, Optional, TYPE_CHECKING, Union
 @dataclass
 class ErrorParameter(AdditionalDataHolder, Parsable):
     """
-    Used to specify information relevant to the end user/client.
+    This type is used to identify an entity that caused or was a part of the error. An example of this would be an invalid eBay category ID for an operation that supports an eBay category ID as a path or query parameter.
     """
     # Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     additional_data: dict[str, Any] = field(default_factory=dict)
 
-    # The object of the error.
+    # The type of entity associated with the error/warning.
     name: Optional[str] = None
-    # The value of the object.
+    # The corresponding value of the entity associated with the error/warning.
     value: Optional[str] = None
     
     @staticmethod
