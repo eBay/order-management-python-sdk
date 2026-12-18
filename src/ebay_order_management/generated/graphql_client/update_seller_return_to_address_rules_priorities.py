@@ -228,6 +228,7 @@ class UpdateSellerReturnToAddressRulesPrioritiesUpdateSellerReturnToAddressRules
     BaseModel
 ):
     typename__: Literal[
+        "ArrivedLate",
         "Counterfeit",
         "DamagedItemReceived",
         "Defective",
@@ -242,6 +243,7 @@ class UpdateSellerReturnToAddressRulesPrioritiesUpdateSellerReturnToAddressRules
         "OrderedAccidentally",
         "OrderedWrongSize",
         "OtherReturnReason",
+        "PurchaseContractWithdrawal",
         "ReturnReason",
         "ReturnReasonUndisclosed",
         "WrongItemReceived",

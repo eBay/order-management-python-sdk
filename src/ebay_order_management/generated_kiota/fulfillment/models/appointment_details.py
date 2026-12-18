@@ -38,7 +38,7 @@ class AppointmentDetails(AdditionalDataHolder, Parsable):
     appointment_start_time: Optional[datetime.datetime] = None
     # The status of the appointment.
     appointment_status: Optional[AppointmentStatusEnum] = None
-    # The type of appointment. <code>MACRO</code> appointments only have a start time (not bounded with end time). <code>TIME_SLOT</code> appointments have a period (both start time and end time). Required for tire installation.
+    # The type of appointment. <code>MACRO</code> appointments only have a start time (not bounded with end time). <code>TIME_SLOT</code> appointments have a period (both start time and end time).
     appointment_type: Optional[AppointmentTypeEnum] = None
     # Appointment window for <code>MACRO</code> appointments.
     appointment_window: Optional[AppointmentWindowEnum] = None

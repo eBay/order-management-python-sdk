@@ -24,12 +24,12 @@ if TYPE_CHECKING:
 @dataclass
 class EbayVaultProgram(AdditionalDataHolder, Parsable):
     """
-    This type contains details on the fulfillment type.
+    This type contains details on the PSA Vault (formerly called eBay Vault) fulfillment type.
     """
     # Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     additional_data: dict[str, Any] = field(default_factory=dict)
 
-    # This field specifies how an eBay vault order will be fulfilled. Supported options are:<ul><li><strong>Seller to Vault</strong>: The order will be shipped by the seller to an authenticator.</li><li><strong>Vault to Vault</strong>: The order will be shipped from an eBay vault to the buyer's vault.</li><li><strong>Vault to Buyer</strong>: The order will be shipped from an eBay vault to the buyer's shipping address.</li></ul>
+    # This field specifies how a PSA Vault order will be fulfilled. See the <a href="/develop/api/sell/fulfillment_api#sell-fulfillment_api-order-getorders.ebayvaultfulfillmenttypeenum" target="_blank ">EbayVaultFulfillmentTypeEnum</a> type for the descriptions of each of the fulfillment types.
     fulfillment_type: Optional[EbayVaultFulfillmentTypeEnum] = None
     
     @staticmethod

@@ -37,7 +37,7 @@ class DeliveryCost(AdditionalDataHolder, Parsable):
     import_charges: Optional[Amount] = None
     # The total cost of shipping all units of the line item. This container is always returned even when the shipping cost is free, in which case the <strong>value</strong> field will show <code>0.0</code> (dollars).
     shipping_cost: Optional[Amount] = None
-    # This field shows the fee due to eBay's international shipping provider for a line item that is being shipped through the Global Shipping Program.<br><br>This container is only returned for line items being shipped internationally through the Global Shipping Program, which is currently only supported in the US and UK marketplaces.<br><br><span class="tablenote"><strong>Note:</strong> The value returned for this field will always be <code>0.0</code> for line items sold in the UK marketplace.</span>
+    # This field shows the fee due to eBay's international shipping partner for a line item that is being shipped through the eBay International Shipping (eIS) program.<br><br>This container is only returned for line items being shipped internationally through the eIS program, which is available for eligible sellers in the US, CA, UK, and DE.
     shipping_intermediation_fee: Optional[Amount] = None
     
     @staticmethod

@@ -24,16 +24,16 @@ if TYPE_CHECKING:
 @dataclass
 class AppliedPromotion(AdditionalDataHolder, Parsable):
     """
-    This type contains information about a sales promotion that is applied to a line item.
+    This type contains information about an seller-created discount that is applied to a line item.
     """
     # Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     additional_data: dict[str, Any] = field(default_factory=dict)
 
-    # A description of the applied sales promotion.
+    # A description of the seller-created discount .
     description: Optional[str] = None
-    # The monetary amount of the sales promotion.
+    # The monetary amount of the discount that the buyer will receive.
     discount_amount: Optional[Amount] = None
-    # An eBay-generated unique identifier of the sales promotion.<br><br> Multiple types of sales promotions are available to eBay Store owners, including order size/volume discounts, shipping discounts, special coupons, and price markdowns. Sales promotions can be managed through the Marketing tab of Seller Hub in My eBay or by using the Marketing API's <strong>createItemPromotion</strong> method.
+    # An eBay-generated unique identifier of the seller-created discount.<br><br> Multiple types of discounts are available to eBay sellers, including order size/volume discounts, shipping discounts, special coupons, and price markdowns. Discounts can be managed through the Marketing tab of Seller Hub in My eBay or by using the Marketing API's <strong>createItemPromotion</strong> method.
     promotion_id: Optional[str] = None
     
     @staticmethod

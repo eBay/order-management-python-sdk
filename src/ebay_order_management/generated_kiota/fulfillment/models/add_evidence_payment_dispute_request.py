@@ -15,19 +15,22 @@
 from __future__ import annotations
 from collections.abc import Callable
 from dataclasses import dataclass, field
-from kiota_abstractions.serialization import Parsable, ParseNode, SerializationWriter
+from kiota_abstractions.serialization import AdditionalDataHolder, Parsable, ParseNode, SerializationWriter
 from typing import Any, Optional, TYPE_CHECKING, Union
 
 if TYPE_CHECKING:
-    from .process_evidence_payment_dispute_request import ProcessEvidencePaymentDisputeRequest
-
-from .process_evidence_payment_dispute_request import ProcessEvidencePaymentDisputeRequest
+    from .evidence_type_enum import EvidenceTypeEnum
+    from .file_evidence import FileEvidence
+    from .order_line_items import OrderLineItems
 
 @dataclass
-class AddEvidencePaymentDisputeRequest(ProcessEvidencePaymentDisputeRequest, Parsable):
+class AddEvidencePaymentDisputeRequest(AdditionalDataHolder, Parsable):
     """
     This type is used by the request payload of the <strong>addEvidence</strong> method. The <strong>addEvidence</strong> method is used to create a new evidence set against a payment dispute with one or more evidence files.
     """
+    # Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
+    additional_data: dict[str, Any] = field(default_factory=dict)
+
     # This field is used to indicate the type of evidence being provided through one or more evidence files. All evidence files (if more than one) should be associated with the evidence type passed in this field.<br><br>See the <a href="/develop/api/sell/fulfillment_api#sell-fulfillment_api-payment_dispute-addevidence.evidencetypeenum" target="_blank ">EvidenceTypeEnum</a> type for the supported evidence types.
     evidence_type: Optional[EvidenceTypeEnum] = None
     # This array is used to specify one or more evidence files that will become part of a new evidence set associated with a payment dispute. At least one evidence file must be specified in the <strong>files</strong> array.
@@ -51,14 +54,19 @@ class AddEvidencePaymentDisputeRequest(ProcessEvidencePaymentDisputeRequest, Par
         The deserialization information for the current model
         Returns: dict[str, Callable[[ParseNode], None]]
         """
-        from .process_evidence_payment_dispute_request import ProcessEvidencePaymentDisputeRequest
+        from .evidence_type_enum import EvidenceTypeEnum
+        from .file_evidence import FileEvidence
+        from .order_line_items import OrderLineItems
 
-        from .process_evidence_payment_dispute_request import ProcessEvidencePaymentDisputeRequest
+        from .evidence_type_enum import EvidenceTypeEnum
+        from .file_evidence import FileEvidence
+        from .order_line_items import OrderLineItems
 
         fields: dict[str, Callable[[Any], None]] = {
+            "evidenceType": lambda n : setattr(self, 'evidence_type', n.get_enum_value(EvidenceTypeEnum)),
+            "files": lambda n : setattr(self, 'files', n.get_collection_of_object_values(FileEvidence)),
+            "lineItems": lambda n : setattr(self, 'line_items', n.get_collection_of_object_values(OrderLineItems)),
         }
-        super_fields = super().get_field_deserializers()
-        fields.update(super_fields)
         return fields
     
     def serialize(self,writer: SerializationWriter) -> None:
@@ -69,6 +77,9 @@ class AddEvidencePaymentDisputeRequest(ProcessEvidencePaymentDisputeRequest, Par
         """
         if writer is None:
             raise TypeError("writer cannot be null.")
-        super().serialize(writer)
+        writer.write_enum_value("evidenceType", self.evidence_type)
+        writer.write_collection_of_object_values("files", self.files)
+        writer.write_collection_of_object_values("lineItems", self.line_items)
+        writer.write_additional_data_value(self.additional_data)
     
 
