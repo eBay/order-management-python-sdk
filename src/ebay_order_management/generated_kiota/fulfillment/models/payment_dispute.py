@@ -50,15 +50,15 @@ class PaymentDispute(AdditionalDataHolder, Parsable):
     buyer_username: Optional[str] = None
     # The timestamp in this field shows the date/time when the payment dispute was closed, so this field is only returned for payment disputes in the <code>CLOSED</code> state.<br><br>The timestamps returned here use the <a href="https://www.iso.org/iso-8601-date-and-time-format.html" title="https://www.iso.org " target="_blank">ISO&nbsp;8601</a> 24-hour date and time format, and the time zone used is Universal Coordinated Time (UTC), also known as Greenwich Mean Time (GMT), or Zulu. The ISO 8601 format looks like this: <em>yyyy-MM-ddThh:mm.ss.sssZ</em>. An example would be <code>2019-08-04T19:09:02.768Z</code>.
     closed_date: Optional[str] = None
-    # This container shows any evidence that has been provided by the seller to contest the payment dispute. Evidence may include shipment tracking information, proof of authentication documentation, image(s) to proof that an item is as described, or financial documentation/invoice.<br><br>This container is only returned if the seller has provided at least one document used as evidence against the payment dispute.
+    # This array shows details on evidence that has been provided by the seller to contest/address the payment dispute. An evidence file may include shipment tracking information, proof of authentication documentation, image(s) to prove that an item is as described, or financial documentation/invoice.
     evidence: Optional[list[DisputeEvidence]] = None
-    # This container is returned if one or more evidence documents are being requested from the seller.
+    # This array is returned if one or more evidence documents are being requested from the seller.
     evidence_requests: Optional[list[EvidenceRequest]] = None
     # This array is used to identify one or more order line items associated with the payment dispute. There will always be at least one <strong>itemId</strong>/<strong>lineItemId</strong> pair returned in this array.
     line_items: Optional[list[OrderLineItems]] = None
     # This array provide details about one or more monetary transactions that occur as part of a payment dispute. This array is only returned once one or more monetary transacations occur with a payment dispute.
     monetary_transactions: Optional[list[MonetaryTransaction]] = None
-    # This field shows information that the seller provides about the dispute, such as the basis for the dispute, any relevant evidence, tracking numbers, and so forth.<br><br>This field is limited to 1000 characters.
+    # This field shows information that the seller provides about the dispute, such as the basis for the dispute, any relevant evidence, tracking numbers, and so forth.<br><br><strong>Max Length</strong>: 1000 characters.
     note: Optional[str] = None
     # The timestamp in this field shows the date/time when the payment dispute was opened. This field is returned for payment disputes in all states.<br><br>The timestamps returned here use the <a href="https://www.iso.org/iso-8601-date-and-time-format.html" title="https://www.iso.org " target="_blank">ISO&nbsp;8601</a> 24-hour date and time format, and the time zone used is Universal Coordinated Time (UTC), also known as Greenwich Mean Time (GMT), or Zulu. The ISO 8601 format looks like this: <em>yyyy-MM-ddThh:mm.ss.sssZ</em>. An example would be <code>2019-08-04T19:09:02.768Z</code>.
     open_date: Optional[str] = None

@@ -25,20 +25,20 @@ if TYPE_CHECKING:
 @dataclass
 class ShippingFulfillmentPagedCollection(AdditionalDataHolder, Parsable):
     """
-    This type contains the specifications for the entire collection of shipping fulfillments that are associated with the order specified by a <a href="/develop/api/sell/fulfillment_api#sell-fulfillment_api-shipping_fulfillment-getshippingfulfillments" target="_blank">getShippingFulfillments</a> call. The <strong>fulfillments</strong> container returns an array of all the fulfillments in the collection.
+    This type contains the details on all fulfillments associated with the specified order.
     """
     # Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     additional_data: dict[str, Any] = field(default_factory=dict)
 
-    # This array contains one or more fulfillments required for the order that was specified in method endpoint.
+    # This array contains one or more fulfillments associated with the order specified in the path parameter. This is the full list of fulfillments for the order, so it contains multiple fulfillment records if the seller has used <strong>createAdditionalShippingFulfillment</strong> to create additional fulfillments.
     fulfillments: Optional[list[ShippingFulfillment]] = None
-    # Maximum number of fulfillments returned per page.
+    # The maximum number of fulfillments that can be returned per page of results.
     limit: Optional[int] = None
-    # URI of the next page of results, if one exists.
+    # The URI of the next page of results, if one exists.
     next: Optional[str] = None
-    # Number of fulfillments skipped before this page.
+    # The number of fulfillments to skip before rendering this page.
     offset: Optional[int] = None
-    # URI of the previous page of results, if one exists.
+    # The URI of the previous page of results, if one exists.
     prev: Optional[str] = None
     # The total number of fulfillments in the specified order.<br><br><span class="tablenote"><strong>Note:</strong> If no fulfillments are found for the order, this field is returned with a value of <code>0</code>.</span>
     total: Optional[int] = None

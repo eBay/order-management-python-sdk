@@ -24,28 +24,28 @@ if TYPE_CHECKING:
 @dataclass
 class ErrorDetail(AdditionalDataHolder, Parsable):
     """
-    An instance of an error or warning as defined by COS/ETS standard's ErrorData - https://github.corp.ebay.com/commerceos/cos-error-and-exceptions/blob/v3.0.0/error-and-exception-handling.md#5-binding-errors-to-a-service-response. It corresponds to Java implementation - https://github.corp.ebay.com/commerceos/cos-error/blob/master/src/main/java/com/ebay/cos/raptor/error/v3/ErrorDetailV3.java
+    This type is used to provide details on an error or warning that occurred after a call to an API operation.
     """
     # Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     additional_data: dict[str, Any] = field(default_factory=dict)
 
-    # The error's type, with allowed values APPLICATION, BUSINESS, or REQUEST
+    # This field indicates whether the error is an application error, a request error, or a business logic error.
     category: Optional[str] = None
-    # The domain your service/application is in
+    # The name for the primary domain where the error occurred.
     domain: Optional[str] = None
-    # uniquely identifying the error within its Domain.
+    # The unique identifier of the error.
     error_id: Optional[int] = None
-    # Identifies specific request elements associated with the error, if any. inputRefId's response is format specific. For XML, use XPath notation. For JSON, use JSONPath notation.
+    # An array of one or more request elements most closely associated with the error.
     input_ref_ids: Optional[list[str]] = None
-    # An expanded version of message that SHOULD be limited to about 100-200 characters.
+    # The long version of the error message.
     long_message: Optional[str] = None
-    # A device agnostic message that is end user and app developer friendly. It should explain what the error or warning is, and how it can be fixed (in a general sense). The value MUST be limited to 50 or fewer characters. If applicable, it must also be localized in the end user's requested locale. Refer to Section 6, Error Message Content and Localization.
+    # The error message, which often contains information on how to correct the problem.
     message: Optional[str] = None
-    # Identifies specific response elements associated with the error, if any. Path format is the same as inputRefId.
+    # An array of one or more response elements most closely associated with the error.
     output_ref_ids: Optional[list[str]] = None
-    # Used to specify information relevant to the end user/client.
+    # An array of name/value pairs that describe details of the error condition.
     parameters: Optional[list[ErrorParameter]] = None
-    # Name of the subsystem or subdivision of the domain
+    # The name for the subdomain where the error occurred.
     subdomain: Optional[str] = None
     
     @staticmethod

@@ -276,6 +276,7 @@ class ProposeKeepItemWithPartialRefundProposeKeepItemWithPartialRefundOrderRetur
     BaseModel
 ):
     typename__: Literal[
+        "ArrivedLate",
         "Counterfeit",
         "DamagedItemReceived",
         "Defective",
@@ -290,6 +291,7 @@ class ProposeKeepItemWithPartialRefundProposeKeepItemWithPartialRefundOrderRetur
         "OrderedAccidentally",
         "OrderedWrongSize",
         "OtherReturnReason",
+        "PurchaseContractWithdrawal",
         "ReturnReason",
         "ReturnReasonUndisclosed",
         "WrongItemReceived",

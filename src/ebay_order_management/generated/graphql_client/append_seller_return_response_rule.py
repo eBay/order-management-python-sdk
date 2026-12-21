@@ -134,6 +134,7 @@ class AppendSellerReturnResponseRuleAppendSellerReturnResponseRuleReturnResponse
     BaseModel
 ):
     typename__: Literal[
+        "ArrivedLate",
         "Counterfeit",
         "DamagedItemReceived",
         "Defective",
@@ -148,6 +149,7 @@ class AppendSellerReturnResponseRuleAppendSellerReturnResponseRuleReturnResponse
         "OrderedAccidentally",
         "OrderedWrongSize",
         "OtherReturnReason",
+        "PurchaseContractWithdrawal",
         "ReturnReason",
         "ReturnReasonUndisclosed",
         "WrongItemReceived",
