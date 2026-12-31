@@ -26,18 +26,18 @@ if TYPE_CHECKING:
 @dataclass
 class IssueRefundRequest(AdditionalDataHolder, Parsable):
     """
-    The base type used by the request payload of the issueRefund method.
+    The base type used by the request payload of the <strong>issueRefund</strong> method.
     """
     # Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     additional_data: dict[str, Any] = field(default_factory=dict)
 
-    # This free-text field allows the seller to clarify why the refund is being issued to the buyer. Max Length: 1000
+    # This free-text field allows the seller to clarify why the refund is being issued to the buyer. <br><br><strong>Max Length</strong>: 1000
     comment: Optional[str] = None
     # This container is used to specify the amount of the refund for the entire order. If a seller wants to issue a refund for an individual line item within a multiple line item order, the seller would use the <strong>refundItems</strong> array instead.
     order_level_refund_amount: Optional[SimpleAmount] = None
     # The enumeration value passed in this field indicates the reason for the refund. One of the defined enumeration values in the <strong>ReasonForRefundEnum</strong> type must be used.<br><br>This field is required, and it is highly recommended that sellers use the correct refund reason, especially in the case of a buyer-requested cancellation or 'buyer remorse' return to indicate that there was nothing wrong with the item(s) or with the shipment of the order.<br><br><span class="tablenote"><strong>Note:</strong> If issuing refunds for more than one order line item, keep in mind that the refund reason must be the same for each of the order line items. If the refund reason is different for one or more order line items in an order, the seller would need to make separate <strong>issueRefund</strong> calls, one for each refund reason. </span>
     reason_for_refund: Optional[ReasonForRefundEnum] = None
-    # The refundItems array is only required if the seller is issuing a refund for one or more individual order line items in a multiple line item order. Otherwise, the seller just uses the orderLevelRefundAmount container to specify the amount of the refund for the entire order.
+    # The <strong>refundItems</strong> array is only required if the seller is issuing a refund for one or more individual order line items in a multiple line item order. Otherwise, the seller just uses the <strong>orderLevelRefundAmount</strong> container to specify the amount of the refund for the entire order.
     refund_items: Optional[list[RefundItem]] = None
     
     @staticmethod

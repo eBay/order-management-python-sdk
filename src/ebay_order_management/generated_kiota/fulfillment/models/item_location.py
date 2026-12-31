@@ -31,7 +31,7 @@ class ItemLocation(AdditionalDataHolder, Parsable):
 
     # The two-letter <a href="https://www.iso.org/iso-3166-country-codes.html" title="https://www.iso.org" target="_blank">ISO 3166</a> code representing the country of the address.
     country_code: Optional[CountryCodeEnum] = None
-    # Indicates the geographical location of the item (along with the values in the <strong>countryCode</strong> and <strong>postalCode</strong> fields).<br><br>This field provides city, province, state, or similar information.<br><br><span class="tablenote"><strong>Note:</strong> If the item is shipped from a fulfillment center location through the Multi-Warehouse Program, this field will return the geographical location of the fulfillment center closest to the buyer.</span>
+    # This field indicates the geographical location of the item (along with the values in the <strong>countryCode</strong> and <strong>postalCode</strong> fields).<br><br>This field provides city, province, state, or similar information.<br><br><span class="tablenote"><strong>Note:</strong> If the item is shipped from a fulfillment center location through the Multi-Warehouse Program, this field will return the geographical location of the fulfillment center closest to the buyer.</span>
     location: Optional[str] = None
     # The postal code of the address.
     postal_code: Optional[str] = None

@@ -35,7 +35,7 @@ class ContactAddress(AdditionalDataHolder, Parsable):
     address_line2: Optional[str] = None
     # The city in which the address is located.
     city: Optional[str] = None
-    # The country of the address, represented as two-letter <a href="https://www.iso.org/iso-3166-country-codes.html" title="https://www.iso.org" target="_blank">ISO 3166</a> country code. For example, <code>US</code> represents the United States and <code>DE</code> represents Germany.
+    # The country of the address, represented as a two-letter <a href="https://www.iso.org/iso-3166-country-codes.html" title="https://www.iso.org" target="_blank">ISO 3166</a> country code. For example, <code>US</code> represents the United States and <code>DE</code> represents Germany.
     country_code: Optional[CountryCodeEnum] = None
     # The county (not country) in which the address is located. Counties typically contain multiple cities or towns.
     county: Optional[str] = None

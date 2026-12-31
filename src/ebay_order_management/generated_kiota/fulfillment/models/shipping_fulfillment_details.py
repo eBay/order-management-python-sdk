@@ -25,12 +25,12 @@ if TYPE_CHECKING:
 @dataclass
 class ShippingFulfillmentDetails(AdditionalDataHolder, Parsable):
     """
-    This type contains the details for creating a fulfillment for an order.
+    This type contains the details for creating a fulfillment for an order. Use this type with <strong>createShippingFulfillment</strong> to create the initial fulfillment for a shipment/package, or to replace the originally submitted fulfillment details. To create an additional fulfillment that coexists with an existing one, use <strong>createAdditionalShippingFulfillment</strong> instead.
     """
     # Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     additional_data: dict[str, Any] = field(default_factory=dict)
 
-    # This array contains a list of or more line items and the quantity that will be shipped in the same package.
+    # This array contains a list of one or more line items and the quantity that will be shipped in the same package.
     line_items: Optional[list[LineItemReference]] = None
     # This is the actual date and time that the fulfillment package was shipped. This timestamp is in <a href="https://www.iso.org/iso-8601-date-and-time-format.html " title="https://www.iso.org " target="_blank">ISO&nbsp;8601</a> format, which uses the 24-hour Universal Coordinated Time (UTC) clock. The seller should use the actual date/time that the package was shipped, but if this field is omitted, it will default to the current date/time.<br><br><strong>Format:</strong> <code>[YYYY]-[MM]-[DD]T[hh]:[mm]:[ss].[sss]Z</code> <br><strong>Example:</strong> <code>2015-08-04T19:09:02.768Z</code><br><br><strong>Default:</strong> The current date and time.
     shipped_date: Optional[datetime.datetime] = None

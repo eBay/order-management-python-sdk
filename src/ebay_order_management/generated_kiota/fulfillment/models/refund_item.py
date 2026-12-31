@@ -25,12 +25,12 @@ if TYPE_CHECKING:
 @dataclass
 class RefundItem(AdditionalDataHolder, Parsable):
     """
-    This type is used if the seller is issuing a refund for one or more individual order line items in a multiple line item order. Otherwise, the seller just uses the orderLevelRefundAmount container to specify the amount of the refund for the entire order.
+    This type is used if the seller is issuing a refund for one or more individual order line items in a multiple line item order. Otherwise, the seller just uses the <strong>orderLevelRefundAmount</strong> container to specify the amount of the refund for the entire order.
     """
     # Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     additional_data: dict[str, Any] = field(default_factory=dict)
 
-    # This container is needed if the seller is issuing a refund for an individual order line item, and wishes to use an item ID/transaction ID pair to identify the order line item.<br><br>Either this container or the <strong>lineItemId</strong> field is needed to identify an individual order line item that will receive a refund. <br><br><span class="tablenote"><strong>Note:</strong> This container should <strong>only</strong> be used if a seller is using the<a href="https://developer.ebay.com/devzone/xml/docs/reference/ebay/getorders.html" target="_blank">getOrders</a> method of the <strong>Trading API</strong>.</span>
+    # This container is needed if the seller is issuing a refund for an individual order line item, and wishes to use an item ID/transaction ID pair to identify the order line item.<br><br>Either this container or the <strong>lineItemId</strong> field is needed to identify an individual order line item that will receive a refund. <br><br><span class="tablenote"><strong>Note:</strong> This container should <strong>only</strong> be used if a user is still using the legacy <a href="https://developer.ebay.com/devzone/xml/docs/reference/ebay/getorders.html" target="_blank">GetOrders</a> call of the <strong>Trading API</strong>.</span>
     legacy_reference: Optional[LegacyReference] = None
     # The unique identifier of an order line item. This identifier is created once a buyer purchases a 'Buy It Now' item or if an auction listing ends with a winning bidder. Either this field or the legacyReference container is needed to identify an individual order line item that will receive a refund. This value is returned using the getOrders method.
     line_item_id: Optional[str] = None

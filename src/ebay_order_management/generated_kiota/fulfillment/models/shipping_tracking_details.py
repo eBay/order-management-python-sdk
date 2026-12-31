@@ -25,7 +25,7 @@ if TYPE_CHECKING:
 @dataclass
 class ShippingTrackingDetails(AdditionalDataHolder, Parsable):
     """
-    This type contains the details for creating an additional shipping fulfillment for an order that is being shipped in multiple packages.
+    This type contains the details for creating an additional shipping fulfillment for an order that is being shipped in multiple packages. The additional shipping fulfillment is always created as a new fulfillment that coexists with the existing fulfillments for the order.
     """
     # Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     additional_data: dict[str, Any] = field(default_factory=dict)

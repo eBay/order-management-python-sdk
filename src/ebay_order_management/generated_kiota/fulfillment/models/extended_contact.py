@@ -34,7 +34,7 @@ class ExtendedContact(AdditionalDataHolder, Parsable):
     company_name: Optional[str] = None
     # This container shows the shipping address of the buyer or eBay shipping partner.
     contact_address: Optional[Address] = None
-    # This field contains the email address of the buyer. This address will be returned for up to 14 days from order creation. If an order is more than 14 days old, no address is returned.<br><br><span class="tablenote"> <strong>Note:</strong> If returned, this field contains the email address of the buyer, even for Global Shipping Program shipments.<br><br>The <strong>email</strong> will not be returned for any order that is more than 90 days old.</span>
+    # This field contains the email address of the buyer. This address will be returned for up to 14 days from order creation. If an order is more than 14 days old, no email address is returned.
     email: Optional[str] = None
     # The full name of the buyer or eBay shipping partner.<br><br><span class="tablenote"><strong>Note:</strong> The <strong>fullName</strong> will not be returned for any order that is more than 90 days old.</span>
     full_name: Optional[str] = None
