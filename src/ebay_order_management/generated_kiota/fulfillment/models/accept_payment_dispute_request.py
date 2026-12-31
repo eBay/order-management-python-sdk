@@ -24,7 +24,7 @@ if TYPE_CHECKING:
 @dataclass
 class AcceptPaymentDisputeRequest(AdditionalDataHolder, Parsable):
     """
-    This type is used by base request of the <strong>acceptPaymentDispute</strong> method.
+    This type is used by the base request of the <strong>acceptPaymentDispute</strong> method.
     """
     # Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     additional_data: dict[str, Any] = field(default_factory=dict)

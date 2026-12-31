@@ -32,7 +32,7 @@ class PickupSlot(AdditionalDataHolder, Parsable):
     pickup_slot_id: Optional[str] = None
     # The date and time the pickup slot begins, formatted as an <a href="https://www.iso.org/iso-8601-date-and-time-format.html" title="https://www.iso.org" target="_blank">ISO 8601</a> UTC string.
     pickup_slot_start_time: Optional[str] = None
-    # The time zone of the pickup location, returned as <a href="https://www.iana.org/time-zones " target="_blank">Time Zone Database</a> ID (also known as an Olson time zone ID).
+    # The time zone of the pickup location, returned as a <a href="https://www.iana.org/time-zones " target="_blank">Time Zone Database</a> ID (also known as an Olson time zone ID).
     pickup_slot_time_zone: Optional[str] = None
     
     @staticmethod

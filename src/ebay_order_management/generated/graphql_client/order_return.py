@@ -118,6 +118,7 @@ class OrderReturnOrderReturnOrderReturnReturnLineItems(BaseModel):
 
 class OrderReturnOrderReturnOrderReturnReturnLineItemsReturnReason(BaseModel):
     typename__: Literal[
+        "ArrivedLate",
         "Counterfeit",
         "DamagedItemReceived",
         "Defective",
@@ -132,6 +133,7 @@ class OrderReturnOrderReturnOrderReturnReturnLineItemsReturnReason(BaseModel):
         "OrderedAccidentally",
         "OrderedWrongSize",
         "OtherReturnReason",
+        "PurchaseContractWithdrawal",
         "ReturnReason",
         "ReturnReasonUndisclosed",
         "WrongItemReceived",
@@ -329,6 +331,7 @@ class OrderReturnOrderReturnOrderReturnReturnNegotiationLatestReturnOfferPropose
     BaseModel
 ):
     typename__: Literal[
+        "ArrivedLate",
         "Counterfeit",
         "DamagedItemReceived",
         "Defective",
@@ -343,6 +346,7 @@ class OrderReturnOrderReturnOrderReturnReturnNegotiationLatestReturnOfferPropose
         "OrderedAccidentally",
         "OrderedWrongSize",
         "OtherReturnReason",
+        "PurchaseContractWithdrawal",
         "ReturnReason",
         "ReturnReasonUndisclosed",
         "WrongItemReceived",

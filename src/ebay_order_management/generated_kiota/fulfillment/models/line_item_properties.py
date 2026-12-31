@@ -28,7 +28,7 @@ class LineItemProperties(AdditionalDataHolder, Parsable):
 
     # A value of <code>true</code> indicates that the line item is covered by eBay's Buyer Protection program.
     buyer_protection: Optional[bool] = None
-    # This field is only returned if <code>true</code> and indicates that the purchase occurred by the buyer and seller mutually agreeing on a Best Offer amount. The Best Offer feature can be set up for any listing type, but if this feature is set up for an auction listing, it will no longer be available once a bid has been placed on the listing.
+    # This field is only returned if <code>true</code> and indicates that the purchase occurred by the buyer and seller mutually agreeing on a Best Offer amount.
     from_best_offer: Optional[bool] = None
     # This field is only returned if <code>true</code> and indicates that the line item was sold as a result of a seller's ad campaign.
     sold_via_ad_campaign: Optional[bool] = None

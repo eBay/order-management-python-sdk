@@ -21,12 +21,12 @@ from typing import Any, Optional, TYPE_CHECKING, Union
 @dataclass
 class PickupStep(AdditionalDataHolder, Parsable):
     """
-    This type is used to indicate the merchant's store where the buyer will pickup their In-Store Pickup order. The <strong>pickupStep</strong> container is only returned for In-Store Pickup orders. The In-Store Pickup feature is supported in the US, Canada, UK, Germany, and Australia marketplaces.
+    With the deprecation of the 'Buy online, pick up in store' (BOPIS) feature, this type is also deprecated and no longer applicable.
     """
     # Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     additional_data: dict[str, Any] = field(default_factory=dict)
 
-    # A merchant-defined unique identifier of the merchant's store where the buyer will pick up their In-Store Pickup order.<br><br> This field is always returned with the <strong>pickupStep</strong> container.
+    # With the deprecation of the 'Buy online, pick up in store' (BOPIS) feature, this field is also deprecated and should no longer be returned.
     merchant_location_key: Optional[str] = None
     
     @staticmethod

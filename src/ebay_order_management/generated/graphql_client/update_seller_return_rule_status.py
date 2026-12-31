@@ -133,6 +133,7 @@ class UpdateSellerReturnRuleStatusUpdateSellerReturnRuleStatusReturnResponseRule
     BaseModel
 ):
     typename__: Literal[
+        "ArrivedLate",
         "Counterfeit",
         "DamagedItemReceived",
         "Defective",
@@ -147,6 +148,7 @@ class UpdateSellerReturnRuleStatusUpdateSellerReturnRuleStatusReturnResponseRule
         "OrderedAccidentally",
         "OrderedWrongSize",
         "OtherReturnReason",
+        "PurchaseContractWithdrawal",
         "ReturnReason",
         "ReturnReasonUndisclosed",
         "WrongItemReceived",
@@ -371,6 +373,7 @@ class UpdateSellerReturnRuleStatusUpdateSellerReturnRuleStatusReturnToAddressRul
     BaseModel
 ):
     typename__: Literal[
+        "ArrivedLate",
         "Counterfeit",
         "DamagedItemReceived",
         "Defective",
@@ -385,6 +388,7 @@ class UpdateSellerReturnRuleStatusUpdateSellerReturnRuleStatusReturnToAddressRul
         "OrderedAccidentally",
         "OrderedWrongSize",
         "OtherReturnReason",
+        "PurchaseContractWithdrawal",
         "ReturnReason",
         "ReturnReasonUndisclosed",
         "WrongItemReceived",

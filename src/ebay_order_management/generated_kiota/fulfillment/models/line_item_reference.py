@@ -28,7 +28,7 @@ class LineItemReference(AdditionalDataHolder, Parsable):
 
     # This is the unique identifier of the eBay order line item that is part of the shipping fulfillment.<br><br>Line item Ids can be found in the <strong>lineItems.lineItemId</strong> field of the <a href="/develop/api/sell/fulfillment_api#sell-fulfillment_api-order-getorders" target="_blank">getOrders</a> response.
     line_item_id: Optional[str] = None
-    # This is the number of lineItems associated with the <a href="/develop/api/sell/fulfillment_api#sell-fulfillment_api-shipping_fulfillment-createshippingfulfillment.shippingfulfillmentdetails.trackingnumber" target="_blank">trackingNumber</a> specified by the seller. This must be a whole number greater than zero (0).<br><br><strong>Default:</strong> 1
+    # This is the number of line items associated with the <a href="/develop/api/sell/fulfillment_api#sell-fulfillment_api-shipping_fulfillment-createshippingfulfillment.shippingfulfillmentdetails.trackingnumber" target="_blank">trackingNumber</a> specified by the seller.
     quantity: Optional[int] = None
     
     @staticmethod

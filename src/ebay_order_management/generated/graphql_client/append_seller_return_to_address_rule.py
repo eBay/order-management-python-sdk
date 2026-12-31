@@ -232,6 +232,7 @@ class AppendSellerReturnToAddressRuleAppendSellerReturnToAddressRuleReturnToAddr
     BaseModel
 ):
     typename__: Literal[
+        "ArrivedLate",
         "Counterfeit",
         "DamagedItemReceived",
         "Defective",
@@ -246,6 +247,7 @@ class AppendSellerReturnToAddressRuleAppendSellerReturnToAddressRuleReturnToAddr
         "OrderedAccidentally",
         "OrderedWrongSize",
         "OtherReturnReason",
+        "PurchaseContractWithdrawal",
         "ReturnReason",
         "ReturnReasonUndisclosed",
         "WrongItemReceived",

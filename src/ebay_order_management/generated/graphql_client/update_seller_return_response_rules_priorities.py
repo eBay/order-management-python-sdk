@@ -180,6 +180,7 @@ class UpdateSellerReturnResponseRulesPrioritiesUpdateSellerReturnResponseRulesPr
     BaseModel
 ):
     typename__: Literal[
+        "ArrivedLate",
         "Counterfeit",
         "DamagedItemReceived",
         "Defective",
@@ -194,6 +195,7 @@ class UpdateSellerReturnResponseRulesPrioritiesUpdateSellerReturnResponseRulesPr
         "OrderedAccidentally",
         "OrderedWrongSize",
         "OtherReturnReason",
+        "PurchaseContractWithdrawal",
         "ReturnReason",
         "ReturnReasonUndisclosed",
         "WrongItemReceived",

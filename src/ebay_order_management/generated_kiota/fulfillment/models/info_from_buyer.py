@@ -29,7 +29,7 @@ class InfoFromBuyer(AdditionalDataHolder, Parsable):
     # Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     additional_data: dict[str, Any] = field(default_factory=dict)
 
-    # When the value of this field is <code>true</code> it indicates that the buyer's note regarding the payment dispute (i.e., the <strong>buyerProvided.note</strong> field,) is on hold. When this is the case, the <strong>buyerProvided.note</strong> field will not be returned.<br><br>When the value of this field is <code>false</code>, it is not returned.
+    # When the value of this field is <code>true</code> it indicates that the buyer's note regarding the payment dispute (i.e., the <strong>buyerProvided.note</strong> field) is on hold. When this is the case, the <strong>buyerProvided.note</strong> field will not be returned.<br><br>When the value of this field is <code>false</code>, it is not returned.
     content_on_hold: Optional[bool] = None
     # This field shows any note that was left by the buyer in regard to the dispute.
     note: Optional[str] = None

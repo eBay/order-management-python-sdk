@@ -29,7 +29,7 @@ class PaymentDisputeActivityHistory(AdditionalDataHolder, Parsable):
     # Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     additional_data: dict[str, Any] = field(default_factory=dict)
 
-    # This array holds all activities of a payment dispute, from creation to resolution. For each activity, the activity type, the actor, and a timestamp is shown. The <strong>getActivities</strong> response is dynamic, and grows with each recorded activity.
+    # This array holds all activities of a payment dispute, from creation to resolution. For each activity, the activity type, the actor, and a timestamp are shown. The <strong>getActivities</strong> response is dynamic, and grows with each recorded activity.
     activity: Optional[list[PaymentDisputeActivity]] = None
     
     @staticmethod

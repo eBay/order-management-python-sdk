@@ -25,12 +25,12 @@ if TYPE_CHECKING:
 @dataclass
 class ShippingFulfillment(AdditionalDataHolder, Parsable):
     """
-    This type contains the complete details of an existing fulfillment for an order.
+    This type contains the complete details of an existing fulfillment for an order. An order can have multiple fulfillments; each one represents a separately created fulfillment/package.
     """
     # Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     additional_data: dict[str, Any] = field(default_factory=dict)
 
-    # The unique identifier of the fulfillment; for example, <code>9405509699937003457459</code>. This eBay-generated value is created with a successful <strong>createShippingFulfillment</strong> call.
+    # The unique identifier of the fulfillment. This eBay-generated value is created with a successful <strong>createShippingFulfillment</strong> or <strong>createAdditionalShippingFulfillment</strong> call. An order can have multiple fulfillment IDs, and each fulfillment ID represents a separately created fulfillment/package.
     fulfillment_id: Optional[str] = None
     # This array contains a list of one or more line items (and purchased quantity) to which the fulfillment applies.
     line_items: Optional[list[LineItemReference]] = None

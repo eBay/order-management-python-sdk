@@ -36,7 +36,7 @@ class CancelRequest(AdditionalDataHolder, Parsable):
     cancel_initiator: Optional[str] = None
     # This string indicates the reason why the <strong>cancelInitiator</strong> initiated the cancellation request. Cancellation reasons for a buyer might include 'order placed by mistake' or 'order won't arrive in time'. For a seller, a typical cancellation reason is 'out of stock'. If a cancellation request has been made, this field should be returned.
     cancel_reason: Optional[str] = None
-    # This string vlaue is the unique identifier of the order cancellation request. This field is returned for each cancellation request.
+    # This string value is the unique identifier of the order cancellation request. This field is returned for each cancellation request.
     cancel_request_id: Optional[str] = None
     # The current stage or condition of the cancellation request. This field is returned for each cancellation request.
     cancel_request_state: Optional[CancelRequestStateEnum] = None

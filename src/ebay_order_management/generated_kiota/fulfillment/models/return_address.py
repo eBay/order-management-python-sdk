@@ -32,7 +32,7 @@ class ReturnAddress(AdditionalDataHolder, Parsable):
 
     # The first line of the street address.
     address_line1: Optional[str] = None
-    # The second line of the street address. This line is not always necessarily, but is often used for apartment number or suite number, or other relevant information that can not fit on the first line.
+    # The second line of the street address. This line is not always necessary, but is often used for apartment number or suite number, or other relevant information that can not fit on the first line.
     address_line2: Optional[str] = None
     # The city of the return address.
     city: Optional[str] = None
@@ -40,7 +40,7 @@ class ReturnAddress(AdditionalDataHolder, Parsable):
     country: Optional[CountryCodeEnum] = None
     # The county of the return address. Counties are not applicable to all countries.
     county: Optional[str] = None
-    # The full name of return address owner.
+    # The full name of the return address owner.
     full_name: Optional[str] = None
     # The postal code of the return address.
     postal_code: Optional[str] = None
